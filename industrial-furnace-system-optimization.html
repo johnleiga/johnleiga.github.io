@@ -39,130 +39,57 @@
   <main id="main" class="wrap case" tabindex="-1">
     <a class="back" href="index.html#portfolio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All projects</a>
     <article id="service-details">
-      <h1>Industrial furnace controls</h1>
-      <h3>Zero waste startup, live bulk density control, and furnace stability improvements for a 14-furnace perlite expansion system.</h3>
-      <p>
-      This project improved startup repeatability, bulk density control, and process stability for a live 14-furnace perlite expansion system. The work combined mechanical troubleshooting, controls logic, PID tuning, DOE, operator workflow updates, and production validation.
-      </p>
-      <p>
-      The 14-furnace optimization and the two-site startup rollout were distinct efforts.
-      </p>
+      <span class="label">Manufacturing &amp; controls · Nestlé Purina</span>
+      <h1>Furnace controls and startup automation</h1>
+      <p class="lead">I tested density feedback on one operating perlite furnace before rolling out proven settings across a 14-furnace line. Using finished-product density to adjust temperature stabilized the process and reduced manual intervention. I updated operating standards and sampling checks with the production team.</p>
+      <h2 id="rollout">What justified a wider rollout</h2>
+      <p>Ore type, ambient conditions and the previous run all affected expansion. Manual samples revealed drift only after material had passed through the furnace. On the trial furnace I reviewed live density trends and checked when automatic control could engage. I replicated the logic and settings that worked in production.</p>
+      <p>The system still needed an operator check. I helped make manual and automatic states, setpoints and actual values visible on the operator display. I documented equipment checks and worked with operators and team leaders on verification samples, scale calibration and training.</p>
+
       <figure>
-      <img src="assets/img/portfolio/process.webp" width="1200" height="900" alt="Perlite process flow diagram">
-      <figcaption>Perlite expansion process flow from ore feed through separation, screening, and routing.</figcaption>
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/img/portfolio/process-mobile.svg" width="480" height="560">
+          <img src="assets/img/portfolio/process.webp" width="1200" height="900" alt="Incoming ore expands in a furnace. A baghouse, rotary airlock and screen precede diversion to production or waste.">
+        </picture>
+        <figcaption>
+          <span><b>Fig. 01</b> Material flow through one furnace. The inlet feeder handles raw ore. Density feedback comes from expanded product downstream.</span>
+          <a href="assets/img/portfolio/perlite_process_flow.png">Full process drawing <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </figcaption>
       </figure>
-      <h3>System and problem</h3>
-      <p>
-      Perlite ore is expanded in a vertical furnace, separated from the air stream in a baghouse, passed through a rotary valve that maintains the air seal, screened for particle size, and routed by a diverter either to waste or to the production process.
-      </p>
-      <p>
-      Furnace behavior varied with ore type, ambient conditions, equipment condition, and previous run state. Startup required careful control of feed, gas, temperature, and material routing before stable product could be sent downstream.
-      </p>
-      <h3>Startup waste</h3>
-      <p>
-      Usable expanded perlite was routed to waste during startup until the furnace reached stable operation.
-      </p>
-      <h3>Bulk density variability</h3>
-      <p>
-      Bulk density depended on furnace temperature, feed behavior, ore properties, airflow, gas flow, and delayed manual sampling.
-      </p>
-      <h3>Control instability and operator burden</h3>
-      <p>
-      Multiple interacting loops made the furnace sensitive to tuning, deadbands, noisy signals, and operator setup.
-      </p>
-      <h3>Engineering approach</h3>
-      <p>
-      The work focused on three connected changes: controlled startup states, live density feedback, and more stable furnace tuning. Each change was developed around the same practical goal: make the system more repeatable without making it harder for operators to run.
-      </p>
-      <h4 id="startup">Zero waste startup sequence</h4>
-      <p>
-      I co-developed a startup sequence that transitioned the furnace from purge and ignition into controlled feeding while capturing usable expanded perlite. The sequence used previous operating conditions to initialize feed and gas behavior, then used ratio-based ramping logic to coordinate the gas ramp, feed ramp, material handling startup, diverter transition, and load control activation.
-      </p>
-      <ol>
-      <li>Purge and ignition</li>
-      <li>Baghouse rotary valve and screener startup</li>
-      <li>Initial waste routing during unstable conditions</li>
-      <li>Diverter transition from waste to process</li>
-      <li>Gas ramp, feed ramp, and load control activation</li>
-      </ol>
-      <p>
-      The main engineering challenge was building, testing, and tuning the ratio-based ramping logic so feed and gas changes stayed coordinated as the furnace moved into a stable production state.
-      </p>
-      <h4>Live bulk density feedback control</h4>
-      <p>
-      I implemented a live bulk density control loop using finished-product weigh feeder data. The system calculated bulk density from scale load and material cross sectional area, filtered the signal using a rolling average, and used the result to adjust the furnace stack temperature set point.
-      </p>
-      <p>
-      The major shift was moving from delayed manual correction toward live process feedback. Instead of waiting for manual samples to reveal density drift, the furnace could use weigh feeder data to make controlled set point adjustments.
-      </p>
+
+      <h2>Separating a bottleneck from a tuning problem</h2>
+      <p>The baghouse separates expanded perlite from the air stream. The rotary valve passes solids while maintaining the air seal. A screen removes off-size material, then a diverter routes the stream to production or waste.</p>
+      <p>I traced recurring shutdowns to an undersized rotary airlock and helped remove that bottleneck. Changing controller settings alone could not increase the valve’s capacity.</p>
+
+      <h2>Why I changed the feed rate</h2>
+      <p>Gas and airflow corrections interact through the burner. Moving both to correct a temperature error could drive another correction in the opposite direction. I tuned the loops in sequence and used ore feed as the primary way to change the thermal load. This let air and fuel stay steadier while the furnace adjusted to changes in the material.</p>
+
+      <h2>Closing the density loop</h2>
+      <p>I calculated bulk density by dividing the finished-product scale load per unit length by the material’s cross-sectional area. I used a rolling average to smooth the signal. The controller compared that average with the density target and adjusted the stack temperature setpoint.</p>
+      <p>Loss of scale communication, an invalid density reading or stack temperature outside the allowed band disabled automatic adjustment. The furnace also had to be in the correct operating state for the required time.</p>
+
       <figure>
-      <img src="assets/img/portfolio/density.svg" width="640" height="450" loading="lazy" alt="Bulk density feedback loop diagram">
-      <figcaption>Bulk density feedback loop using finished-product weigh feeder data to adjust stack temperature set point.</figcaption>
+        <img src="assets/img/portfolio/density.svg" width="640" height="450" alt="Finished-product bulk density feeds back to the stack temperature setpoint only when all operating checks pass." loading="lazy">
+        <figcaption>
+          <span><b>Fig. 02</b> The outer loop sets a temperature target. The furnace controls act on that target by changing the load.</span>
+          <a href="assets/img/portfolio/BD_Feedback.png">Full feedback loop <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </figcaption>
       </figure>
-      <h4>Furnace stability, load control, and DOE tuning</h4>
-      <h3>Control loop stability</h3>
-      <p>
-      The furnace had multiple interacting control loops, including stack temperature, chamber temperature, mixer pressure, airflow, and gas flow. I tuned the system to reduce oscillation and improve process stability.
-      </p>
-      <p>
-      The improved control strategy favored load control, using ore feed as the primary manipulated variable while keeping air and fuel more stable. This reduced unnecessary interaction between gas and airflow loops and improved repeatability.
-      </p>
-      <h3>DOE parameter development</h3>
-      <p>
-      I used DOE methods to screen furnace variables, identify interactions, and refine run parameters by ore type. The workflow included initial variable screening, repeated high resolution trials, control improvements to reduce outside variation, rescreening, Minitab and Excel analysis, parameter implementation, and iteration.
-      </p>
+
+      <details>
+        <summary>How I tuned the process with designed experiments</summary>
+        <p>I screened factors including gas rate, chamber temperature, mixer pressure, ore type and air-to-fuel ratio. I examined their interactions and the resulting bulk density in Minitab and Excel.</p>
+        <p>I repeated trials after improving the controls to reduce variation from the equipment itself. I then rescreened the factors, refined operating parameters by ore type and checked the changes in production.</p>
+      </details>
+
+      <h2 id="startup">Recovering usable material at startup</h2>
+      <p>Startup posed a separate problem. Usable perlite was still going to waste while operators waited for the furnace to settle. I co-developed an automated startup sequence based on density tests. We used the previous operating conditions to initialize feed and gas settings.</p>
       <ol>
-      <li>Gas rate</li>
-      <li>Chamber temperature</li>
-      <li>Mixer pressure</li>
-      <li>Ore type</li>
-      <li>Bulk density</li>
-      <li>Air to fuel ratio</li>
+        <li>After purge and ignition, start the baghouse rotary valve and screener.</li>
+        <li>Route unstable material to waste, then switch the diverter to the process as usable material becomes available.</li>
+        <li>Ramp gas and feed together using ratio control, then engage load control.</li>
       </ol>
-      <h3 id="rollout">Production validation</h3>
-      <p>
-      I validated changes on one production furnace first, reviewed process behavior during live operation, and then replicated proven logic and settings across the broader furnace system. Automatic control was gated by communication status, valid density range, stack temperature, furnace state, and time-in-state checks.
-      </p>
-      <ul>
-      <li> <span>Single-furnace production trials before broader rollout</span></li>
-      <li> <span>Bulk density trend review</span></li>
-      <li> <span>Scale communication, density range, and operating-state checks</span></li>
-      <li> <span>Stack temperature and time-in-state permissives</span></li>
-      <li> <span>Replication of validated changes to additional furnaces</span></li>
-      </ul>
-      <h3>Operator interface and standard work</h3>
-      <p>
-      A major part of the project was making the system usable by production teams. I documented basic condition checks, updated operating standards, and helped define the sampling, calibration, and training workflow needed to support automatic bulk density control.
-      </p>
-      <ul>
-      <li> <span>HMI updates to distinguish manual and automatic control states</span></li>
-      <li> <span>Clearer visibility for set points and process values</span></li>
-      <li> <span>Sampling workflow updates for bulk density verification</span></li>
-      <li> <span>Scale calibration and tracking requirements</span></li>
-      <li> <span>Basic condition checks and training requirements</span></li>
-      </ul>
-      <h3>What I owned</h3>
-      <ul>
-      <li>Joint startup control sequence design</li>
-      <li>Bulk density feedback control concept, validation, and rollout support</li>
-      <li>PID tuning and furnace stability work</li>
-      <li>DOE planning and data analysis</li>
-      <li>HMI, operator workflow, and team leader alignment</li>
-      <li>Equipment validation and production rollout support</li>
-      </ul>
-      <h3>Results</h3>
-      <ul>
-      <li> <span>Co-developed startup automation for plants in Missouri and Virginia</span></li>
-      <li> <span>Captured usable expanded perlite during startup instead of routing it to waste</span></li>
-      <li> <span>Implemented live bulk density feedback with fail safes for safe automatic control in production</span></li>
-      <li> <span>Improved furnace stability through PID tuning, load control, and DOE based parameter refinement</span></li>
-      <li> <span>Supported feed system upgrades through planning, vendor coordination, installation, and commissioning</span></li>
-      <li> <span>Eliminated startup waste for an estimated $200K in annual savings across the two plants</span></li>
-      </ul>
-      <h3>Engineering themes</h3>
-      <p>
-      This project demonstrates root cause analysis, controls integration, DOE, process optimization, equipment validation, production-scale execution, and implementation focused on operator usability.
-      </p>
+      <p>The joint startup program eliminated startup waste at plants in Missouri and Virginia. The <strong>estimated annual savings were $200K across both plants</strong>. The 14-furnace count describes the separate line stabilization work.</p>
     </article>
     <nav class="end" aria-label="Continue exploring">
       <a href="quantitative-research-modeling-system.html"><span class="label">Next project</span>Quantitative research system <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
