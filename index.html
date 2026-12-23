@@ -28,6 +28,7 @@
     <div class="wrap bar">
       <a class="brand" href="index.html"><img src="assets/img/jl.svg" alt="" width="39" height="32">John Leiga</a>
       <button type="button" hidden aria-controls="navmenu" aria-expanded="false">Menu <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <a class="menu-fallback" href="#navmenu">Menu</a>
       <nav id="navmenu" aria-label="Main">
         <a href="#portfolio">Projects</a>
         <a href="#about">Experience</a>
@@ -40,10 +41,12 @@
     <section class="hero wrap" id="hero" aria-labelledby="name">
       <h1 id="name">John Leiga</h1>
       <div class="portrait">
-        <img src="assets/img/portrait.webp" width="576" height="576" alt="John Leiga">
+        <img src="assets/img/portrait.webp"
+             srcset="assets/img/portrait-192.webp 192w, assets/img/portrait.webp 576w"
+             sizes="(max-width: 720px) 92px, 258px" width="576" height="576" alt="John Leiga">
       </div>
       <p class="role">Mechanical Engineer <span>·</span> Hardware Technical Program Management</p>
-      <p class="intro">I design and test aerospace hardware and coordinate prototype builds, qualification and production handoff.</p>
+      <p class="intro">I design and test aerospace hardware and coordinate engineering, manufacturing and quality teams from prototype to production.</p>
       <div class="actions">
         <a class="button primary" href="#portfolio">View projects <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
         <a class="button" href="assets/files/John_Leiga_Resume.pdf"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6 M9 12h6m-6 4h6"/></svg> Resume PDF</a>
@@ -69,7 +72,7 @@
           <img src="assets/img/portfolio/transducer-480.webp"
                srcset="assets/img/portfolio/transducer-480.webp 480w, assets/img/portfolio/transducer-960.webp 960w"
                sizes="(max-width: 720px) 92vw, (max-width: 1200px) 45vw, 550px"
-               width="960" height="360" alt="Cylindrical pressure transducer">
+               fetchpriority="high" width="960" height="360" alt="Cylindrical pressure transducer">
           <div class="copy">
             <span class="label">Aerospace hardware</span>
             <h3>Pressure transducer redesign <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
@@ -77,11 +80,11 @@
           </div>
         </a>
         <a class="card" href="industrial-furnace-system-optimization.html">
-          <img src="assets/img/portfolio/furnace.webp" width="500" height="220" alt="Perlite expansion furnace in operation">
+          <img src="assets/img/portfolio/furnace.webp" width="500" height="220" loading="lazy" alt="Perlite expansion furnace in operation">
           <div class="copy">
             <span class="label">Manufacturing &amp; controls</span>
             <h3>Furnace controls and startup <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
-            <p>I used finished-product density to adjust furnace temperature. After a single-furnace trial, I rolled out the controls across the line.</p>
+            <p>I used finished-product density to adjust furnace temperature. We expanded the controls after a one-furnace trial, reducing manual intervention.</p>
           </div>
         </a>
       </div>
@@ -94,7 +97,7 @@
           <span>Aug 2026 – Present</span>
           <div>
             <h3>Manufacturing Engineer <span>Applied Aerospace &amp; Defense</span></h3>
-            <p>I manage flight control bills of materials, resolve part delivery issues with suppliers before launch and write assembly instructions. I automate BOM updates and purchase requisition tasks in Python.</p>
+            <p>I manage bills of materials for flight controls and use Python to automate updates and purchase requisition tasks. I work with suppliers on delivery issues, evaluate assembly methods and write manufacturing instructions before launch.</p>
           </div>
         </li>
         <li>
@@ -115,7 +118,7 @@
           <span>Sep 2021 – May 2023</span>
           <div>
             <h3>Project Engineer <span>Tavis Corporation</span></h3>
-            <p>I managed more than $10M in aerospace hardware contracts, negotiated technical deliverables with customers and coordinated engineering, manufacturing and quality schedules. I led Critical Design Reviews and wrote qualification procedures.</p>
+            <p>I managed more than $10M in aerospace hardware contracts. I negotiated technical deliverables with customers, coordinated build and test schedules and led Critical Design Reviews covering tradeoffs, test readiness and qualification results.</p>
           </div>
         </li>
       </ol>

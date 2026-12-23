@@ -28,6 +28,7 @@
     <div class="wrap bar">
       <a class="brand" href="index.html"><img src="assets/img/jl.svg" alt="" width="39" height="32">John Leiga</a>
       <button type="button" hidden aria-controls="navmenu" aria-expanded="false">Menu <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <a class="menu-fallback" href="#navmenu">Menu</a>
       <nav id="navmenu" aria-label="Main">
         <a href="index.html#portfolio">Projects</a>
         <a href="index.html#about">Experience</a>
@@ -41,10 +42,10 @@
     <article id="service-details">
       <span class="label">Manufacturing &amp; controls · Nestlé Purina</span>
       <h1>Furnace controls and startup automation</h1>
-      <p class="lead">I tested density feedback on one operating perlite furnace before rolling out proven settings across a 14-furnace line. Using finished-product density to adjust temperature stabilized the process and reduced manual intervention. I updated operating standards and sampling checks with the production team.</p>
+      <p class="lead">I tested density feedback on one operating perlite furnace before applying the results to a 14-furnace line. Using finished-product density to adjust temperature stabilized the process and reduced manual intervention. I updated operating standards and sampling checks with the production team.</p>
       <h2 id="rollout">What justified a wider rollout</h2>
-      <p>Ore type, ambient conditions and the previous run all affected expansion. Manual samples revealed drift only after material had passed through the furnace. On the trial furnace I reviewed live density trends and checked when automatic control could engage. I replicated the logic and settings that worked in production.</p>
-      <p>The system still needed an operator check. I helped make manual and automatic states, setpoints and actual values visible on the operator display. I documented equipment checks and worked with operators and team leaders on verification samples, scale calibration and training.</p>
+      <p>Ore type, ambient conditions and the previous run all affected expansion. Manual samples revealed drift only after material had passed through the furnace. On the trial furnace I reviewed live density trends and checked when automatic control could engage. I used those checks to decide which logic and settings to carry over to additional furnaces.</p>
+      <p>Operators still needed a way to verify the readings. I helped make manual and automatic states, setpoints and actual values visible on the operator display. I documented equipment checks and worked with operators and team leaders on verification samples, scale calibration and training.</p>
 
       <figure>
         <picture>
@@ -62,7 +63,7 @@
       <p>I traced recurring shutdowns to an undersized rotary airlock and helped remove that bottleneck. Changing controller settings alone could not increase the valve’s capacity.</p>
 
       <h2>Why I changed the feed rate</h2>
-      <p>Gas and airflow corrections interact through the burner. Moving both to correct a temperature error could drive another correction in the opposite direction. I tuned the loops in sequence and used ore feed as the primary way to change the thermal load. This let air and fuel stay steadier while the furnace adjusted to changes in the material.</p>
+      <p>Gas and airflow corrections interact through the burner. Moving both to correct a temperature error could drive another correction in the opposite direction. I tuned the proportional, integral and derivative (PID) loops in sequence and used ore feed as the primary way to change the thermal load. This let air and fuel stay steadier while the furnace adjusted to changes in the material.</p>
 
       <h2>Closing the density loop</h2>
       <p>I calculated bulk density by dividing the finished-product scale load per unit length by the material’s cross-sectional area. I used a rolling average to smooth the signal. The controller compared that average with the density target and adjusted the stack temperature setpoint.</p>
@@ -89,7 +90,7 @@
         <li>Route unstable material to waste, then switch the diverter to the process as usable material becomes available.</li>
         <li>Ramp gas and feed together using ratio control, then engage load control.</li>
       </ol>
-      <p>The joint startup program eliminated startup waste at plants in Missouri and Virginia. The <strong>estimated annual savings were $200K across both plants</strong>. The 14-furnace count describes the separate line stabilization work.</p>
+      <p>The joint startup program eliminated startup waste at plants in Missouri and Virginia. The <strong>estimated annual savings were $200K across both plants</strong>.</p>
     </article>
     <nav class="end" aria-label="Continue exploring">
       <a href="quantitative-research-modeling-system.html"><span class="label">Next project</span>Quantitative research system <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>

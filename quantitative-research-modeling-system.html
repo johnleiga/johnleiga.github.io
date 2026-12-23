@@ -28,6 +28,7 @@
     <div class="wrap bar">
       <a class="brand" href="index.html"><img src="assets/img/jl.svg" alt="" width="39" height="32">John Leiga</a>
       <button type="button" hidden aria-controls="navmenu" aria-expanded="false">Menu <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <a class="menu-fallback" href="#navmenu">Menu</a>
       <nav id="navmenu" aria-label="Main">
         <a href="index.html#portfolio">Projects</a>
         <a href="index.html#about">Experience</a>
@@ -52,8 +53,8 @@
       </figure>
 
       <h2>One reproducible comparison</h2>
-      <p>Suppose I want to test how a different execution assumption affects a directional model. I can hold the input data, target, validation windows and model predictions fixed, then change just the assumption in the backtest.</p>
-      <p>This shortened TOML example illustrates the choices for that comparison. The names are descriptive and omit project-specific settings.</p>
+      <p>Suppose I want to test how a different fill price assumption affects a strategy that predicts market direction. I can hold the input data, target, validation windows and model predictions fixed, then change just the assumption in the backtest.</p>
+      <p>This illustrative TOML configuration uses simplified names. Both runs would use these same inputs and predictions.</p>
       <pre><code>[research]
 inputs = ["equity_bars", "options"]
 target = "direction"
@@ -75,7 +76,7 @@ predictions = "oof_predictions.parquet"</code></pre>
       <figure>
         <img src="assets/img/portfolio/shap.webp" width="500" height="500" alt="SHAP plot showing the distribution of feature contributions to model predictions." loading="lazy">
         <figcaption>
-          <span><b>Fig. 02</b> An example analysis artifact. Each dot shows how a feature moved one prediction. Color indicates feature value. This plot cannot establish profitability.</span>
+          <span><b>Fig. 02</b> SHAP values show how each feature contributes to individual predictions. Dots to the right increase the model output. Color represents the feature value.</span>
           <a href="assets/img/backbone_shap_summary.jpg">Full SHAP plot <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </figcaption>
       </figure>
