@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="338" viewBox="0 0 640 338" role="img" aria-labelledby="title desc">
+  <title id="title">Two sensing paths reduced to one</title>
+  <desc id="desc">Before, a second gage compensated for error in the primary signal. The prototype limits gap change mechanically and uses a single sensing path with standard electronics.</desc>
+  <defs>
+    <style>
+      text {font: 22px Arial,sans-serif;fill:#d0e0ef;text-anchor:middle}
+      .label {font-size:21px;letter-spacing:2px;fill:#83c7ff;font-weight:bold}
+      rect {fill:#162a41;stroke:#517697}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#75c0ff"/></marker>
+  </defs>
+  <path fill="#0d1b2c" d="M0 0H640V338H0Z"/>
+  <path stroke="#364d67" d="M320 22V316"/>
+  <text class="label" x="160" y="47">BEFORE</text>
+  <text class="label" x="480" y="47">PROTOTYPE</text>
+  <rect x="18" y="78" width="128" height="84" rx="8"/>
+  <text x="82" y="112">Primary</text><text x="82" y="140">gage</text>
+  <rect x="161" y="78" width="142" height="84" rx="8"/>
+  <text x="232" y="112">Reference</text><text x="232" y="140">gage</text>
+  <rect x="350" y="78" width="260" height="84" rx="8"/>
+  <text x="480" y="112">Redesigned gage</text><text x="480" y="140">Less gap change</text>
+  <g fill="none" stroke="#75c0ff" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M82 162V198H160V231"/><path d="M480 162V231"/>
+  </g>
+  <path d="M232 162V198H160" fill="none" stroke="#75c0ff" stroke-width="3"/>
+  <rect x="30" y="236" width="260" height="76" rx="8"/>
+  <text x="160" y="268">Electronic</text><text x="160" y="295">compensation</text>
+  <rect x="350" y="236" width="260" height="76" rx="8"/>
+  <text x="480" y="268">Standard</text><text x="480" y="295">electronics</text>
+</svg>
