@@ -39,44 +39,44 @@
   <main id="main" class="wrap case" tabindex="-1">
     <a class="back" href="index.html#portfolio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All projects</a>
     <article id="portfolio-details">
+      <span class="label">Aerospace hardware · Project Engineer</span>
       <h1>Pressure transducer redesign</h1>
-      <img src="assets/img/portfolio/sensing.svg" width="640" height="338" alt="Before and after removal of the reference gage">
-      <h3>Project Summary</h3>
-      <ul>
-      <li><strong>Project Type</strong>: Aerospace hardware redesign</li>
-      <li><strong>Role</strong>: Project Engineer</li>
-      <li><strong>Primary Focus</strong>: Architecture redesign, cost reduction, validation</li>
-      <li><strong>Outcome</strong>: Both prototype ranges met the original specifications</li>
-      <li><strong>Key Results</strong>: Estimated reductions of 30% in system cost and about 50% in mechanical component cost</li>
-      </ul>
-      <h2>Redesigning the architecture instead of trimming the edges</h2>
-      <p>
-      This project focused on a high-reliability aerospace pressure transducer used in launch vehicle propulsion, satellite propellant tanks, and cryogenic service.
-      </p>
-      <p>
-      A major customer required a steep cost reduction. The existing design did not have enough margin to absorb that reduction through incremental changes, so I approached the problem at the architecture level.
-      </p>
-      <h3 id="validation">What I did</h3>
-      <p>
-      I identified the source of reference pressure error and redesigned the diaphragm and gage geometry so the structure operated primarily in compression instead of expansion. That change reduced the error enough to eliminate the secondary reference pressure gage.
-      </p>
-      <p>
-      Removing that subsystem also enabled the use of lower-cost standard electronics while maintaining performance requirements.
-      </p>
-      <p>
-      I completed full assembly design in SolidWorks, performed structural analysis, created GD&amp;T drawing packages, and worked through tolerance considerations around diaphragm motion and sensor gap. I then built and validated prototype hardware across critical pressure ranges to verify that the redesign met requirements and reduced reference pressure error.
-      </p>
-      <h3>Why it mattered</h3>
-      <ul>
-      <li> <span>Met the original specifications on both tested ranges</span></li>
-      <li> <span>Estimated a 30% system cost reduction</span></li>
-      <li> <span>Estimated about a 50% reduction in mechanical component cost</span></li>
-      <li> <span>Validated the redesign through prototype build and testing</span></li>
-      </ul>
-      <h3>Engineering themes</h3>
-      <p>
-      This project reflects first-principles reasoning, architecture-level design, and prototype validation used to improve both performance and cost.
-      </p>
+      <p class="lead">A customer needed a lower-cost differential pressure transducer with the same performance. I redesigned the sensing assembly to remove a second gage. Both prototype ranges met the original specifications. The estimated system cost fell 30%.</p>
+      <h2>Why the gap mattered</h2>
+      <p>The magnetic sensor reads movement of a diaphragm. A pressure difference should move the diaphragm and change the sensing gap. In the original design, reference pressure also expanded the structure, changing the gap even when the pressure difference stayed the same.</p>
+      <p>The old electronics used a second gage to correct that error. I changed the diaphragm and gage geometry so the structure carried the load primarily in compression. That reduced unwanted gap movement enough to use standard electronics with a single gage.</p>
+
+      <figure>
+        <img src="assets/img/portfolio/sensing.svg" width="640" height="338" alt="The original circuit combined primary and reference gage signals. The prototype uses one redesigned gage.">
+        <figcaption>
+          <span><b>Fig. 01</b> Changing the load path removed the need for a separate correction signal. Conceptual comparison.</span>
+          <a href="assets/img/portfolio/transducer-2.jpg.png">Full-size comparison <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </figcaption>
+      </figure>
+
+      <h2>From tolerances to a prototype</h2>
+      <p>I modeled the assembly in SolidWorks, checked stresses and specified geometric tolerances for the parts that set the gap. A single gage meant one less sensor to install and no separate reference signal to account for during calibration. The remaining gap still had to allow the diaphragm to move through its working range.</p>
+      <p>I also built an Excel model relating diaphragm deflection and magnetic sensor response to transducer linearity. The production supervisor and I tested the manufacturing calculations against hardware.</p>
+
+      <h2 id="validation">Which ranges to test first</h2>
+      <p>I chose the two most difficult diaphragm ranges first. The redesign depended on keeping the gap stable while allowing the required deflection. Testing the most demanding combinations of motion and gap tolerance gave us a direct check on that tradeoff before extending the design to other ranges.</p>
+      <table>
+        <caption>Prototype validation</caption>
+        <thead>
+          <tr><th scope="col">Test selection</th><th scope="col">Acceptance criterion</th><th scope="col">Observed result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Two challenging pressure ranges</td>
+            <td>Meet the original specifications for each range without the second gage</td>
+            <td>Both ranges passed</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>What the tests established</h2>
+      <p>The prototype results cover those two ranges. The cost comparison estimated a 30% reduction for the complete system and about 50% for mechanical components alone. Those estimates describe the proposed design before any production savings could be measured.</p>
+      <p>On other aerospace work, I translated customer requirements into qualification procedures for thermal, vibration, shock and overpressure testing. I ran thermal and random vibration tests on transducers. The prototype results above establish neither environmental qualification nor production release.</p>
     </article>
     <nav class="end" aria-label="Continue exploring">
       <a href="industrial-furnace-system-optimization.html"><span class="label">Next project</span>Industrial furnace controls <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>

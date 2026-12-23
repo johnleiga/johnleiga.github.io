@@ -242,3 +242,53 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   .results a:first-child { padding-left: 0; }
   .results a:last-child { text-wrap: balance; }
 }
+
+/* Reading column and supporting evidence */
+.case > .back, .case article, .case .end { max-width: 46rem; margin-inline: auto; }
+.case > .back { display: flex; justify-content: flex-start; font-size: .95rem; }
+.case h1 { margin-top: .65rem; line-height: 1.1; }
+.lead { font-size: clamp(1.11rem, 2vw, 1.3rem); line-height: 1.55; color: #e0eaf8; }
+.case h2 { font-size: clamp(1.45rem, 2.2vw, 1.78rem); }
+.case article :is(p, li) { text-wrap: pretty; }
+.case figure {
+  width: min(54rem, 90vw);
+  margin-inline: 50% 0;
+  transform: translateX(-50%);
+  background: #0d1b2c;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.case figure img { margin-inline: auto; }
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem 1.5rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+figcaption span { flex: 1 1 23rem; }
+figcaption b { color: var(--ink); margin-right: .35rem; }
+figcaption a, .profile { font-weight: 560; }
+figcaption svg { width: 17px; }
+table { width: 100%; border-collapse: collapse; margin-block: 1.6rem; font-size: 1rem; }
+caption { text-align: left; color: var(--blue); font-weight: 600; margin-bottom: .5rem; }
+td, th { text-align: left; border: 1px solid #384c64; padding: .85rem; vertical-align: top; }
+th { color: white; background: var(--panel); }
+details, pre { background: var(--panel); border-radius: 8px; border: 1px solid var(--line); padding: .65rem 1.1rem; }
+summary { display: list-item; padding-block: .5rem; font-weight: 560; }
+details p { padding-bottom: .6rem; }
+pre { white-space: pre-wrap; padding-block: 1.1rem; }
+code { color: #a7d5ff; font-size: .92em; }
+.profile { margin-top: 1rem; }
+@media (max-width: 600px) {
+  .case figure { width: 100%; margin-inline: 0; transform: none; }
+  figcaption { padding: .9rem .9rem .45rem; }
+  table { font-size: .88rem; line-height: 1.4; }
+  th, td { padding: .5rem; }
+  .case .end { align-items: flex-start; flex-direction: column; }
+}
