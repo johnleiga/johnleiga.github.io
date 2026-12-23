@@ -39,50 +39,49 @@
   <main id="main" class="wrap case" tabindex="-1">
     <a class="back" href="index.html#portfolio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All projects</a>
     <article id="starter-section">
+      <span class="label">Independent engineering · Python</span>
       <h1>Quantitative research system</h1>
-      <p>
-      A production-oriented Python pipeline for equity and options data acquisition, feature engineering,
-      labeling, model training, backtesting, evaluation, explainability, and live-like inference.
-      </p>
-      <p>
-      This project demonstrates staged research system design rather than notebook-first modeling work.
-      </p>
-      <p>
-      I built it around independent stages, explicit artifacts, shared contracts, configuration-driven runs, and reproducible outputs under a structured run directory.
-      </p>
-      <p>
-      The pipeline ingests stock bars and long-format options data, builds features from underlying price action and options structure, generates targets for direction, magnitude, and tail risk, trains LightGBM models with multi-head outputs, and runs backtesting, evaluation, and explainability stages on the resulting artifacts.
-      </p>
-      <p>
-      Although the application is quantitative research, the engineering principles are the same ones I apply in hardware: separation of concerns, stage-level validation, reproducible outputs, and systems that can grow without becoming fragile.
-      </p>
-      <h3>Project Summary</h3>
-      <ul>
-      <li><strong>Project Type</strong>: ML research infrastructure</li>
-      <li><strong>Primary Focus</strong>: Data acquisition, staged modeling, backtesting, evaluation, and explainability</li>
-      <li><strong>Framework</strong>: Modular pipeline with TOML-based configuration and staged artifacts</li>
-      <li><strong>Modeling</strong>: LightGBM with multi-head outputs and artifact-based training flow</li>
-      <li><strong>Data Flow</strong>: Equity bars and long-format options data written into downstream stage contracts</li>
-      <li><strong>Output</strong>: Reproducible runs, auditable backtests, bundled reports, and XAI artifacts</li>
-      </ul>
-      <p>
-      <a href="https://github.com/johnleiga" target="_blank" rel="noopener noreferrer"><strong>View GitHub Profile</strong></a>
-      </p>
-      <h3>Architecture Focus</h3>
-      <p>
-      The repository is divided into data acquisition plus modular `ml` stages for features, labeling, training, backtesting, evaluation, explainability, and live inference. Each stage runs independently, writes explicit artifacts, and connects to the next stage through a small set of shared contracts.
-      </p>
-      <img src="assets/img/system_architecture_diagram.png" width="7984" height="5109" loading="lazy" alt="System architecture diagram for the quantitative research and modeling system">
-      <h3>Why it matters</h3>
-      <ul>
-      <li> <span>Shows system-level engineering outside a notebook-only workflow</span></li>
-      <li> <span>Demonstrates modular architecture, reproducibility, and scalable stage boundaries</span></li>
-      <li> <span>Shows the ability to build technical infrastructure that supports analysis, reporting, and iteration</span></li>
-      </ul>
-      <h3>Engineering themes</h3>
-      <p>
-      This project reflects staged system design, explicit contracts between modules, and validation at each boundary so complex analytical work remains scalable, testable, and reliable.
-      </p>
+      <p class="lead">A backtest can change because the model changed or because the execution assumptions changed. I built a Python pipeline that saves predictions separately from the backtest so I can rerun one stage at a time. Historical tests alone cannot establish live performance.</p>
+
+      <figure>
+        <img src="assets/img/portfolio/pipeline.svg" width="640" height="440" alt="Market data becomes features and labels. Time-ordered training produces saved predictions for backtests and reports.">
+        <figcaption>
+          <span><b>Fig. 01</b> The research path. Stage-specific TOML files control each step. Saved predictions are the boundary between model training and a trading simulation.</span>
+          <a href="assets/img/system_architecture_diagram.png">Full architecture <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </figcaption>
+      </figure>
+
+      <h2>One reproducible comparison</h2>
+      <p>Suppose I want to test how a different execution assumption affects a directional model. I can hold the input data, target, validation windows and model predictions fixed, then change just the assumption in the backtest.</p>
+      <p>This shortened TOML example illustrates the choices for that comparison. The names are descriptive and omit project-specific settings.</p>
+      <pre><code>[research]
+inputs = ["equity_bars", "options"]
+target = "direction"
+model = "LightGBM"
+validation = "walk_forward"
+
+[backtest]
+predictions = "oof_predictions.parquet"</code></pre>
+      <ol>
+        <li><strong>Prepare the inputs.</strong> I ingest stock bars and options contracts into partitioned Parquet files. I build features from returns, volatility and options structure. Future price movement supplies the direction label.</li>
+        <li><strong>Respect time order.</strong> Train on earlier observations and score the next window. Advance the cutoff and repeat. A training label that depends on a price inside the evaluation window would leak information, so its observation must stay out of that training fold.</li>
+        <li><strong>Save predictions.</strong> Combine scores from the held-out windows into <code>oof_predictions.parquet</code>. Each score comes from a model trained without that observation. Keep the training metadata in <code>train_meta.json</code>.</li>
+        <li><strong>Repeat the backtest.</strong> Feed the same predictions to both runs. Compare their equity curves and trade statistics over the same dates, checking the execution assumptions against each run’s metadata.</li>
+      </ol>
+
+      <h2>What to check in the saved output</h2>
+      <p>For this comparison, I would first check <code>backtest_meta.json</code> against the run configuration. Then I would compare <code>trade_stats.csv</code> and <code>equity_curve.parquet</code>. Changing the prediction file or the evaluation window would make it impossible to isolate the effect of the execution change.</p>
+
+      <figure>
+        <img src="assets/img/portfolio/shap.webp" width="500" height="500" alt="SHAP plot showing the distribution of feature contributions to model predictions." loading="lazy">
+        <figcaption>
+          <span><b>Fig. 02</b> An example analysis artifact. Each dot shows how a feature moved one prediction. Color indicates feature value. This plot cannot establish profitability.</span>
+          <a href="assets/img/backbone_shap_summary.jpg">Full SHAP plot <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </figcaption>
+      </figure>
+
+      <p>Even a repeatable backtest depends on assumptions about execution. Historical prices cannot guarantee a fill at the simulated price.</p>
+      <a class="profile" href="https://github.com/johnleiga">John Leiga’s GitHub profile <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </article>
     <nav class="end" aria-label="Continue exploring">
       <a href="aerospace-pressure-transducer-redesign.html"><span class="label">Next project</span>Pressure transducer redesign <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>

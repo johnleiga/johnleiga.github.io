@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" role="img" aria-labelledby="title">
+  <title id="title">From equity bars and options to a repeatable backtest</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#75c0ff"/></marker>
+    <style>
+      text {font: 24px Arial,sans-serif;fill:#f5f8fd;text-anchor:middle}
+      .file {fill:#8bceff;font-size:22px}
+      rect {fill:#162a41;stroke:#517697}
+    </style>
+  </defs>
+  <path fill="#0d1b2c" d="M0 0H640V440H0Z"/>
+  <rect x="20" y="22" width="600" height="60" rx="9"/>
+  <text x="320" y="61">Equity bars and options contracts</text>
+  <rect x="20" y="125" width="277" height="78" rx="9"/>
+  <text x="158" y="157">Features</text>
+  <text class="file" x="158" y="185">features.parquet</text>
+  <rect x="343" y="125" width="277" height="78" rx="9"/>
+  <text x="481" y="157">Targets</text>
+  <text class="file" x="481" y="185">labels.parquet</text>
+  <rect x="20" y="246" width="600" height="78" rx="9"/>
+  <text x="320" y="278">Time-ordered LightGBM training</text>
+  <text class="file" x="320" y="306">oof_predictions.parquet</text>
+  <rect x="20" y="367" width="600" height="54" rx="9"/>
+  <text x="320" y="402">Backtest and evaluation reports</text>
+  <g stroke="#75c0ff" stroke-width="3.5" marker-end="url(#arrow)">
+    <path d="M158 82V121"/><path d="M481 82V121"/>
+    <path d="M158 203V242"/><path d="M481 203V242"/>
+    <path d="M320 324V363"/>
+  </g>
+</svg>
