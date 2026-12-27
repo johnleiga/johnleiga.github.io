@@ -314,3 +314,9 @@ code { color: #a7d5ff; font-size: .92em; }
 
 .gap-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .gap-pair img { width: 100%; max-width: 420px; }
+
+.case .fold { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.case .fold li { flex: 1 1 12rem; background: var(--panel); border-top: 3px solid var(--blue); padding: .8rem; font-size: 1rem; }
+.fold strong { display: block; margin-bottom: .3rem; }
+.case .fold li:nth-child(2) { border-color: #ffc47c; }
+.case .fold li:last-child { border-color: #75d6b9; }

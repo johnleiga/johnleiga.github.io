@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reproducible quantitative research in Python | John Leiga</title>
-  <meta name="description" content="Follow a Python research run from market data through time-ordered validation, LightGBM predictions, backtesting and saved reports.">
+  <meta name="description" content="Trace an illustrative Python workflow from market data through time-ordered validation, LightGBM predictions, backtesting and saved reports.">
   <link rel="canonical" href="https://johnleiga.github.io/quantitative-research-modeling-system.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Reproducible quantitative research in Python | John Leiga">
-  <meta property="og:description" content="Follow a Python research run from market data through time-ordered validation, LightGBM predictions, backtesting and saved reports.">
+  <meta property="og:description" content="Trace an illustrative Python workflow from market data through time-ordered validation, LightGBM predictions, backtesting and saved reports.">
   <meta property="og:url" content="https://johnleiga.github.io/quantitative-research-modeling-system.html">
   <meta property="og:image" content="https://johnleiga.github.io/assets/img/share-quantitative.jpg">
   <meta property="og:image:width" content="1200">
@@ -43,6 +43,23 @@
       <h1>Quantitative research system</h1>
       <p class="lead">A backtest can change because the model changed or because the execution assumptions changed. I built a Python pipeline that saves predictions separately from the backtest so I can rerun one stage at a time. Historical tests alone cannot establish live performance.</p>
 
+      <h2 id="comparison">One prediction file, two fill assumptions</h2>
+      <p><strong>Illustrative comparison.</strong> Suppose both simulations read the same <code>oof_predictions.parquet</code> for the same held-out dates and walk-forward folds. Keep orders, position sizing and fees fixed. Change only the price assigned to each fill.</p>
+      <ul>
+        <li><strong>Simulation A</strong> uses the next bar’s opening price.</li>
+        <li><strong>Simulation B</strong> uses that opening price with adverse slippage on each fill.</li>
+      </ul>
+      <p>Only the backtest needs to run again. For a buy, B would record a higher entry price. I would compare the resulting trade statistics in <code>trade_stats.csv</code>. This example illustrates the test design. It reports no measured run results.</p>
+
+      <h2>How I keep future prices out of training</h2>
+      <p>I build features from stock bars and options data stored in Parquet. The direction label depends on a later price, so splitting on the feature timestamp alone can leak information.</p>
+      <ol class="fold" aria-label="One illustrative walk-forward fold in time order">
+        <li><strong>Train</strong>Label ends before cutoff</li>
+        <li><strong>Exclude</strong>Label reaches evaluation</li>
+        <li><strong>Evaluate</strong>Score the next window</li>
+      </ol>
+      <p>For each fold, I exclude earlier observations whose labels use a price at or beyond the start of evaluation. I advance the cutoff and combine the held-out scores in one prediction file.</p>
+
       <figure>
         <img src="assets/img/portfolio/pipeline.svg" width="640" height="440" alt="Market data becomes features and labels. Time-ordered training produces saved predictions for backtests and reports.">
         <figcaption>
@@ -51,10 +68,10 @@
         </figcaption>
       </figure>
 
-      <h2 id="comparison">One reproducible comparison</h2>
-      <p>Suppose I want to test how a different fill price assumption affects a strategy that predicts market direction. I can hold the input data, target, validation windows and model predictions fixed, then change just the assumption in the backtest.</p>
-      <p>This illustrative TOML configuration uses simplified names. Both runs would use these same inputs and predictions.</p>
-      <pre><code>[research]
+      <details>
+        <summary>Shared inputs for A and B</summary>
+        <p>Illustrative TOML with simplified field names. The fill rule varies downstream.</p>
+        <pre><code>[research]
 inputs = ["equity_bars", "options"]
 target = "direction"
 model = "LightGBM"
@@ -62,15 +79,12 @@ validation = "walk_forward"
 
 [backtest]
 predictions = "oof_predictions.parquet"</code></pre>
-      <ol>
-        <li><strong>Prepare the inputs.</strong> I ingest stock bars and options contracts into partitioned Parquet files. I build features from returns, volatility and options structure. Future price movement supplies the direction label.</li>
-        <li><strong>Respect time order.</strong> Train on earlier observations and score the next window. Advance the cutoff and repeat. A training label that depends on a price inside the evaluation window would leak information, so its observation must stay out of that training fold.</li>
-        <li><strong>Save predictions.</strong> Combine scores from the held-out windows into <code>oof_predictions.parquet</code>. Each score comes from a model trained without that observation. Keep the training metadata in <code>train_meta.json</code>.</li>
-        <li><strong>Repeat the backtest.</strong> Feed the same predictions to both runs. Compare their equity curves and trade statistics over the same dates, checking the execution assumptions against each run’s metadata.</li>
-      </ol>
+      </details>
+      <h2>How I would catch a mislabeled run</h2>
+      <p>I would check the training settings and fold definitions against <code>train_meta.json</code>, then compare each <code>backtest_meta.json</code> with its configuration. The dates and prediction source must match, and only the fill rule should differ. A matching filename alone cannot establish identical inputs. If the file contents differ or I cannot verify the split, I would reject the comparison.</p>
 
-      <h2>What to check in the saved output</h2>
-      <p>For this comparison, I would first check <code>backtest_meta.json</code> against the run configuration. Then I would compare <code>trade_stats.csv</code> and <code>equity_curve.parquet</code>. Changing the prediction file or the evaluation window would make it impossible to isolate the effect of the execution change.</p>
+      <h2>Which inputs moved the model output?</h2>
+      <p>In the separate SHAP analysis below, high values of <code>atr_pct_14</code> cluster to the right of zero and low values cluster to the left. Higher values generally pushed the model score up relative to its baseline. This explains a model response, without establishing a causal effect on prices or the quality of simulated fills.</p>
 
       <figure>
         <img src="assets/img/portfolio/shap.webp" width="500" height="500" alt="SHAP plot showing the distribution of feature contributions to model predictions." loading="lazy">
