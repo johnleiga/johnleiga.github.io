@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 328" role="img" aria-labelledby="title desc">
+  <title id="title">Original · expansion</title>
+  <desc id="desc">At fixed differential pressure, reference pressure causes a larger unwanted shift of the sensing face relative to the diaphragm. Blue shows the desired response to a separate change in differential pressure.</desc>
+  <defs>
+    <style>text {font: 17px Arial,sans-serif; fill:#d0e0ef} .heading {font-weight:bold;font-size:21px;fill:white}</style>
+    <marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#ffc47c" d="M0 0L5 2.5 0 5Z"/></marker>
+  </defs>
+  <rect width="360" height="328" fill="#0d1b2c"/>
+  <text x="20" y="32" class="heading">Original · expansion</text>
+  <path d="M93 92V56 M93 112v24" stroke="#ffc47c" stroke-width="3" marker-end="url(#tip)"/>
+  <text x="130" y="108">Reference load</text>
+  <path stroke="#ffc47c" stroke-width="5" d="M24 145H119"/>
+  <text x="130" y="150" style="fill:#ffc47c">Larger unwanted shift</text>
+  <path stroke="#b5c5d6" stroke-width="2" stroke-dasharray="6 4" d="M24 186H119"/>
+  <text x="130" y="202">Initial sensing face</text>
+  <path stroke="#b5c5d6" fill="none" d="M33 191h-8v64h8"/>
+  <text x="130" y="232">Sensing gap</text>
+  <path stroke="#edf6ff" stroke-width="5" d="M24 263H119"/>
+  <text x="130" y="269">Diaphragm</text>
+  <path d="M76 309V218m-7 9 7-9 7 9" stroke="#77bdff" stroke-width="3" fill="none"/>
+  <text x="130" y="306" style="fill:#77bdff">Desired motion</text>
+</svg>

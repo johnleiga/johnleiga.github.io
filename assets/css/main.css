@@ -311,3 +311,6 @@ code { color: #a7d5ff; font-size: .92em; }
   .proof { display: inline-flex; justify-self: start; margin-top: .3rem; }
   #navmenu .contact-link { grid-column: 1 / -1; }
 }
+
+.gap-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.gap-pair img { width: 100%; max-width: 420px; }

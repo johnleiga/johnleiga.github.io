@@ -41,22 +41,34 @@
     <article id="portfolio-details">
       <span class="label">Aerospace hardware · Project Engineer</span>
       <h1>Pressure transducer redesign</h1>
-      <p class="lead">A customer needed a lower-cost differential pressure transducer with the same performance. I redesigned the sensing assembly to remove a second gage. Both prototype ranges met the original specifications. I estimated a 30% reduction in system cost.</p>
-      <h2>Why the gap mattered</h2>
-      <p>The magnetic sensor reads movement of a diaphragm. A pressure difference should move the diaphragm and change the sensing gap. In the original design, reference pressure also expanded the structure, changing the gap even when the pressure difference stayed the same.</p>
-      <p>The old electronics used a second gage to correct that error. I changed the diaphragm and gage geometry so the structure carried the load primarily in compression. That reduced unwanted gap movement enough to use standard electronics with a single gage.</p>
+      <p class="lead">At a fixed pressure difference, changing the reference pressure still moved the sensing gap. The magnetic sensor read that motion as a change in differential pressure. I redesigned the load path so a single gage could meet the original specifications in both prototype ranges.</p>
+
+      <figure>
+        <div class="gap-pair">
+          <img src="assets/img/portfolio/gap-original.svg" width="360" height="328" alt="Expansion under reference pressure shifts the sensing face away from the diaphragm.">
+          <img src="assets/img/portfolio/gap-revised.svg" width="360" height="328" alt="A compressive load path reduces the unwanted shift while allowing diaphragm travel.">
+        </div>
+        <figcaption>
+          <span><b>Fig. 01</b> Compare the amber position with the dashed baseline at constant differential pressure. Blue shows the separate motion we want when differential pressure changes. Directions are illustrative. No dimensions or measured displacements are shown.</span>
+          <a href="assets/img/portfolio/gap-original.svg">Original</a>
+          <a href="assets/img/portfolio/gap-revised.svg">Revised</a>
+        </figcaption>
+      </figure>
+
+      <h2>Rejecting reference pressure mechanically</h2>
+      <p>In the original assembly, reference pressure expanded the supporting structure. A second gage supplied a correction signal. I changed the diaphragm and gage geometry to carry the load primarily in compression. That limited the gap error enough to use standard electronics without the second signal.</p>
 
       <figure>
         <img src="assets/img/portfolio/sensing.svg" width="640" height="338" alt="The original circuit combined primary and reference gage signals. The prototype uses one redesigned gage.">
         <figcaption>
-          <span><b>Fig. 01</b> Changing the load path removed the need for a separate correction signal. Conceptual comparison.</span>
+          <span><b>Fig. 02</b> Changing the load path removed the need for a separate correction signal. Conceptual comparison.</span>
           <a href="assets/img/portfolio/transducer-2.jpg.png">Full-size comparison <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </figcaption>
       </figure>
 
       <h2>From tolerances to a prototype</h2>
-      <p>I modeled the assembly in SolidWorks, checked stresses and specified geometric tolerances for the parts that set the gap. A single gage meant one less sensor to install and no separate reference signal to account for during calibration. The remaining gap still had to allow the diaphragm to move through its working range.</p>
-      <p>I also built an Excel model relating diaphragm deflection and magnetic sensor response to transducer linearity. I verified the model’s manufacturing calculations in tests with the production supervisor.</p>
+      <p>I checked stresses in SolidWorks to evaluate the revised load path. I specified geometric tolerances on the parts that set the initial gap because assembly variation could consume the clearance needed for diaphragm travel. A single gage meant one less sensor to install and no separate reference signal to account for during calibration.</p>
+      <p>I combined diaphragm deflection and magnetic sensor response in Excel to evaluate how the gap affected output linearity. I verified the model’s manufacturing calculations in tests with the production supervisor.</p>
 
       <h2 id="validation">Which ranges to test first</h2>
       <p>I chose the two most difficult diaphragm ranges first. The redesign depended on keeping the gap stable while allowing the required deflection. Testing the most demanding combinations of motion and gap tolerance gave us a direct check on that tradeoff before extending the design to other ranges.</p>
@@ -70,8 +82,8 @@
       </table>
 
       <h2>What the tests established</h2>
-      <p>The prototype results cover those two ranges. The cost comparison estimated a 30% reduction for the complete system and about 50% for mechanical components alone. Those estimates describe the proposed design before any production savings could be measured.</p>
-      <p>On other aerospace work, I translated customer requirements into qualification procedures for thermal, vibration, shock and overpressure testing. I ran thermal and random vibration tests on transducers. The two-range trial was a development test. Environmental qualification and production release would require separate evidence.</p>
+      <p>Both prototypes met their original specifications with one gage, a development result limited to the two ranges tested. The cost comparison estimated a 30% reduction for the complete system and about 50% for mechanical components alone. Those estimates describe the proposed design before any production savings could be measured.</p>
+      <p>On other aerospace work, I translated customer requirements into qualification procedures for thermal, vibration, shock and overpressure testing. I ran thermal and random vibration tests on transducers. Environmental qualification and production release would require separate evidence.</p>
     </article>
     <nav class="end" aria-label="Continue exploring">
       <a href="industrial-furnace-system-optimization.html"><span class="label">Next project</span>Furnace density control <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
