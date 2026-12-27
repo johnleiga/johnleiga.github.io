@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://johnleiga.github.io/assets/img/share-industrial.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Industrial furnace controls">
+  <meta property="og:image:alt" content="Perlite furnace density control">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#09111d">
   <link rel="icon" href="assets/img/favicon.png">
@@ -41,8 +41,8 @@
     <article id="service-details">
       <span class="label">Manufacturing &amp; controls · Nestlé Purina</span>
       <h1>Furnace controls and startup automation</h1>
-      <p class="lead">I tested density feedback on one operating perlite furnace before applying the results to a 14-furnace line. Using finished-product density to adjust temperature stabilized the process and reduced manual intervention. I updated operating standards and sampling checks with the production team.</p>
-      <h2 id="rollout">What justified a wider rollout</h2>
+      <p class="lead" id="rollout">I tested density feedback on one operating perlite furnace before applying the results to a 14-furnace line. Using finished-product density to adjust temperature stabilized the process and reduced manual intervention. I updated operating standards and sampling checks with the production team.</p>
+      <h2>What justified a wider rollout</h2>
       <p>Ore type, ambient conditions and the previous run all affected expansion. Manual samples revealed drift only after material had passed through the furnace. On the trial furnace I reviewed live density trends and checked when automatic control could engage. I used those checks to decide which logic and settings to carry over to additional furnaces.</p>
       <p>Operators still needed a way to verify the readings. I helped make manual and automatic states, setpoints and actual values visible on the operator display. I documented equipment checks and worked with operators and team leaders on verification samples, scale calibration and training.</p>
 
@@ -62,24 +62,24 @@
       <p>I traced recurring shutdowns to an undersized rotary airlock and helped remove that bottleneck. Changing controller settings alone could not increase the valve’s capacity.</p>
 
       <h2>Why I changed the feed rate</h2>
-      <p>Gas and airflow corrections interact through the burner. Moving both to correct a temperature error could drive another correction in the opposite direction. I tuned the proportional, integral and derivative (PID) loops in sequence and used ore feed as the primary way to change the thermal load. This let air and fuel stay steadier while the furnace adjusted to changes in the material.</p>
+      <p>Gas and airflow corrections interact through the burner. Moving both to correct a temperature error could drive another correction in the opposite direction. I tuned the proportional, integral and derivative (PID) loops in sequence and used ore feed as the primary way to change the thermal load. At a steady firing rate, more incoming ore draws heat from the gas stream. Adjusting that load let me correct stack temperature without continually moving both burner inputs.</p>
 
       <h2>Closing the density loop</h2>
       <p>I calculated bulk density by dividing the finished-product scale load per unit length by the material’s cross-sectional area. I used a rolling average to smooth the signal. The controller compared that average with the density target and adjusted the stack temperature setpoint.</p>
       <p>Loss of scale communication, an invalid density reading or stack temperature outside the allowed band disabled automatic adjustment. The furnace also had to be in the correct operating state for the required time.</p>
 
       <figure>
-        <img src="assets/img/portfolio/density.svg" width="640" height="450" alt="Finished-product bulk density feeds back to the stack temperature setpoint only when all operating checks pass." loading="lazy">
+        <img src="assets/img/portfolio/density.svg" width="420" height="530" alt="Finished-product bulk density feeds back to the stack temperature setpoint only when all operating checks pass." loading="lazy">
         <figcaption>
-          <span><b>Fig. 02</b> The outer loop sets a temperature target. The furnace controls act on that target by changing the load.</span>
-          <a href="assets/img/portfolio/BD_Feedback.png">Full feedback loop <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <span><b>Fig. 02</b> Follow the two return paths. Stack temperature drives the feed correction, while downstream bulk density resets the temperature target when operating checks pass.</span>
+          <a href="assets/img/portfolio/density.svg">Full feedback loop <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </figcaption>
       </figure>
 
       <details>
         <summary>How I tuned the process with designed experiments</summary>
         <p>I screened factors including gas rate, chamber temperature, mixer pressure, ore type and air-to-fuel ratio. I examined their interactions and the resulting bulk density in Minitab and Excel.</p>
-        <p>I repeated trials after improving the controls to reduce variation from the equipment itself. I then rescreened the factors, refined operating parameters by ore type and checked the changes in production.</p>
+        <p>I repeated trials after improving the controls to reduce variation from the equipment itself. For example, I compared bulk density across the trial settings by ore type. Grouping the results this way let me select operating parameters for each ore and check those choices in production. The available results support a qualitative improvement in stability. A numerical comparison would require matched density records under comparable conditions.</p>
       </details>
 
       <h2 id="startup">Recovering usable material at startup</h2>
