@@ -298,3 +298,16 @@ code { color: #a7d5ff; font-size: .92em; }
   th, td { padding: .5rem; }
   .case .end { align-items: flex-start; flex-direction: column; }
 }
+
+.entry { display: grid; }
+.entry:last-child { grid-column: 1 / -1; }
+.proof { display: none; }
+.results strong { color: var(--blue); font-size: clamp(1.4rem, 2.3vw, 1.9rem); }
+.results a:hover strong { color: white; }
+.card .process-detail { object-position: center 43%; }
+@media (max-width: 720px) {
+  #resume { display: block; padding: 0; border-bottom: 0; }
+  #resume a { display: none; }
+  .proof { display: inline-flex; justify-self: start; margin-top: .3rem; }
+  #navmenu .contact-link { grid-column: 1 / -1; }
+}
