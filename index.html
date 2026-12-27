@@ -48,55 +48,58 @@
       <p class="intro">I design and test aerospace sensors, develop controls for industrial furnaces, and build Python tools for data analysis and modeling.</p>
       <div class="actions">
         <a class="button primary" href="#portfolio">View projects <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-        <a class="button" href="assets/files/John_Leiga_Resume.pdf"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6 M9 12h6m-6 4h6"/></svg> Résumé PDF</a>
+        <a id="resume" class="button" href="assets/files/John_Leiga_Resume.pdf"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6 M9 12h6m-6 4h6"/></svg> Résumé PDF</a>
       </div>
-    </section>
-
-    <section id="resume" class="results wrap" aria-label="Selected results">
-      <a href="aerospace-pressure-transducer-redesign.html#validation" aria-label="Two gages reduced to one. See prototype validation. Both prototype pressure ranges met the original specifications."><div><strong>2 gages → 1</strong>Both prototype pressure ranges met the original specifications.</div></a>
-      <a href="industrial-furnace-system-optimization.html#rollout" aria-label="One furnace to fourteen. See the furnace trial. I tested density feedback on one furnace before expanding to the line."><div><strong>1 furnace → 14</strong>I tested density feedback on one furnace before expanding to the line.</div></a>
-      <a href="quantitative-research-modeling-system.html#comparison" aria-label="Saved predictions. Trace the prediction file. Rerun a backtest without retraining the model."><div><strong>Saved predictions</strong>Rerun a backtest without retraining the model.</div></a>
     </section>
 
     <section class="wrap block" id="portfolio">
       <h2>Featured projects</h2>
       <div class="projects">
-        <div class="entry">
-          <a class="card" href="aerospace-pressure-transducer-redesign.html">
-            <img src="assets/img/portfolio/transducer-480.webp"
-                 srcset="assets/img/portfolio/transducer-480.webp 480w, assets/img/portfolio/transducer-960.webp 960w"
-                 sizes="(max-width: 720px) 92vw, (max-width: 1200px) 45vw, 550px"
-                 fetchpriority="high" width="960" height="360" alt="Cylindrical pressure transducer">
-            <div class="copy">
-              <span class="label">Aerospace hardware</span>
-              <h3>Pressure transducer redesign <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
-              <p>I changed how the sensing assembly carried pressure loads so one gage could meet the original specifications without a compensation gage.</p>
-            </div>
-          </a>
-          <a class="proof" href="aerospace-pressure-transducer-redesign.html#validation">One gage · Both ranges passed →</a>
-        </div>
-        <div class="entry">
-          <a class="card" href="industrial-furnace-system-optimization.html">
-            <img src="assets/img/portfolio/process.webp" width="1200" height="900" class="process-detail" loading="lazy" alt="Ore feeder, expansion furnace and downstream separation equipment">
-            <div class="copy">
-              <span class="label">Manufacturing &amp; controls</span>
-              <h3>Furnace density control <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
-              <p>I used finished-product density to adjust the temperature target and varied ore feed to control thermal load.</p>
-            </div>
-          </a>
-          <a class="proof" href="industrial-furnace-system-optimization.html#rollout">From one furnace to 14 →</a>
-        </div>
-        <div class="entry">
-          <a id="research" class="card research" href="quantitative-research-modeling-system.html">
-            <img src="assets/img/portfolio/shap.webp" width="500" height="500" loading="lazy" alt="Feature contributions in a model analysis">
-            <div class="copy">
-              <span class="label">Independent engineering</span>
-              <h3>Reproducible ML experiments <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
-              <p>I separated training from simulation so I could change how a trade fills while keeping the model’s predictions fixed.</p>
-            </div>
-          </a>
-          <a class="proof" href="quantitative-research-modeling-system.html#comparison">Saved predictions →</a>
-        </div>
+        <a class="card" aria-labelledby="transducer-title" href="aerospace-pressure-transducer-redesign.html">
+          <img src="assets/img/portfolio/transducer-480.webp"
+               srcset="assets/img/portfolio/transducer-480.webp 480w, assets/img/portfolio/transducer-960.webp 960w"
+               sizes="(max-width: 720px) 92vw, (max-width: 1200px) 45vw, 550px"
+               fetchpriority="high" width="960" height="360" alt="Cylindrical pressure transducer">
+          <div class="copy">
+            <span class="label">Aerospace hardware</span>
+            <h3 id="transducer-title">Pressure transducer redesign <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+            <p>I changed how the sensing assembly carried pressure loads so one gage could meet the original specifications without a compensation gage.</p>
+            <ul class="skills" aria-label="Technical skills">
+              <li>Mechanical Design</li>
+              <li>GD&amp;T</li>
+              <li>Instrumentation</li>
+              <li>Validation</li>
+            </ul>
+          </div>
+        </a>
+        <a class="card" aria-labelledby="furnace-title" href="industrial-furnace-system-optimization.html">
+          <img src="assets/img/portfolio/process.webp" width="1200" height="900" class="process-detail" loading="lazy" alt="Ore feeder, expansion furnace and downstream separation equipment">
+          <div class="copy">
+            <span class="label">Manufacturing &amp; controls</span>
+            <h3 id="furnace-title">Furnace density control <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+            <p>I used finished-product density to adjust the temperature target and varied ore feed to control thermal load.</p>
+            <ul class="skills" aria-label="Technical skills">
+              <li>Process Control</li>
+              <li>PID Tuning</li>
+              <li>DOE</li>
+              <li>Thermodynamics</li>
+            </ul>
+          </div>
+        </a>
+        <a id="research" class="card research" aria-labelledby="ml-title" href="quantitative-research-modeling-system.html">
+          <img src="assets/img/portfolio/shap.webp" width="500" height="500" loading="lazy" alt="Feature contributions in a model analysis">
+          <div class="copy">
+            <span class="label">Independent engineering</span>
+            <h3 id="ml-title">Reproducible ML experiments <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+            <p>I separated training from simulation so I could change how a trade fills while keeping the model’s predictions fixed.</p>
+            <ul class="skills" aria-label="Technical skills">
+              <li>Python</li>
+              <li>Machine Learning</li>
+              <li>Data Engineering</li>
+              <li>Statistical Modeling</li>
+            </ul>
+          </div>
+        </a>
       </div>
     </section>
 

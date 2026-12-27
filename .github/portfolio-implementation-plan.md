@@ -29,7 +29,7 @@ Review all four pages and existing assets before editing. Verify the current tip
 - [ ] Credit the furnace startup sequence as a joint effort. Describe the estimated annual savings across both facilities once, with the estimate visible. Distinguish the 14-furnace process optimization from the two-site startup rollout.
 - [ ] Keep estimates with their basis in the relevant case study.
 
-- [ ] Check the actual diagrams, captions, image descriptions, page metadata, results section and resume against the same facts. Remove customer identifiers, restricted geometry and site-specific operating limits from public illustrations where disclosure is unconfirmed.
+- [ ] Check the actual diagrams, captions, image descriptions, page metadata, project cards and resume against the same facts. Remove customer identifiers, restricted geometry and site-specific operating limits from public illustrations where disclosure is unconfirmed.
 
 **Done when** the same result has the same scope, ownership and validation status wherever it appears. The existing resume URL opens the approved PDF. Unconfirmed figures are omitted.
 
@@ -42,10 +42,8 @@ Review all four pages and existing assets before editing. Verify the current tip
 | Position | Content and behavior |
 | --- | --- |
 | Introduction | John Leiga, Mechanical Engineer. Describe sensors, furnace controls and Python modeling. Show View projects and Résumé PDF. |
-| Evidence | Link to the two-range test, one-to-fourteen furnace trial and saved predictions. Place links beside cards on phones. |
-| Projects | Transducer and furnace first, then full-width independent engineering. |
+| Projects | Transducer and furnace first, then full-width independent engineering. Place quiet, wrapping skill labels below each description. Keep one link per card on all screens. |
 | Experience | Keep titles, employers, dates and one technical contribution per role. |
-
 | Contact | Direct email, LinkedIn, GitHub and resume links. Remove repeated personal philosophy and duplicate portraits. |
 
 - [ ] Replace the full-viewport background with a compact introduction on the dark surface. Use a slim desktop navigation bar and a labeled mobile menu. Preserve the existing project filenames. Keep meaningful destinations for old fragments, especially `#portfolio`, `#resume`, `#about` and `#focus`.
@@ -95,7 +93,7 @@ Use a short opening with the constraint, personal responsibility and verified re
 - Trace density through filtering, temperature target, feed control and downstream measurement. Use qualitative evidence unless comparable measurements are approved.
 - Trace a saved prediction file through two simulations. Label illustrative assumptions and check for label overlap.
 
-**Done when** each result link reaches its evidence and a reviewer can explain the design choice, test and limitation on a phone.
+**Done when** each project card opens its case study and a reviewer can explain the design choice, test and limitation on a phone.
 
 ## 6. Verify and prepare release
 

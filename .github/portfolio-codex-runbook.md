@@ -40,9 +40,9 @@ Repeat this sequence for each coherent change.
 
 ### B. Build the homepage and shared navigation
 
-- Lead with Mechanical Engineer, project and résumé actions. Link directly to validation, rollout and saved predictions. Put all three projects before experience.
+- Lead with Mechanical Engineer, project and résumé actions. Follow the introduction immediately with all three projects. Keep technical results inside the case studies.
 
-- Use meaningful HTML, a single primary heading, static results with units, and obvious full-card links. Keep titles, decisions and outcomes visible at rest. Design for touch and keyboard first. Eliminate hover-only information.
+- Use meaningful HTML, a single primary heading, and one full-card link per project. Show technical skills beneath each summary without a separate highlights section or secondary mobile links. Keep titles, decisions and outcomes visible at rest. Design for touch and keyboard first. Eliminate hover-only information.
 - Update navigation and offsets across every page together. Preserve old fragment destinations and implement return-to-projects links. Make the mobile menu, skip link, focus behavior and reduced-motion mode work. Keep content accessible when JavaScript fails.
 
 ### C. Finish the case studies
