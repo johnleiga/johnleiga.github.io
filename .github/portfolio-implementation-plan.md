@@ -2,22 +2,13 @@
 
 **Working branch** `test_codex` · **Release branch** `main` · **Status** Planned
 
-A visitor should be able to identify John’s engineering discipline, see a defensible result and open a relevant case study from the first screen. The case studies should show how he made design decisions and how he moved hardware through builds, tests and handoff.
+Show how John uses mechanical design, feedback control and computational models to solve engineering problems. Connect each decision to evidence and state its limits.
 
 Keep the static GitHub Pages setup, dark palette, headshot and existing project URLs. Keep the site usable with plain HTML and CSS. Use small, reviewable commits on `test_codex`. Publishing is a separate decision.
 
-## Starting point
-
-| Snapshot | What matters |
-| --- | --- |
-| [Working branch at 760350a](https://github.com/johnleiga/johnleiga.github.io/tree/760350a88fc452a4198b9c05756894c23926f352) | Already contains the expanded furnace article, process flow, density feedback diagram and ordered-list styles. Preserve these changes. |
-| [Deployed source at a270bb9](https://github.com/johnleiga/johnleiga.github.io/tree/a270bb9a6bacc75991fdb6633cb9cc2e15530cb1) | At review, the working branch was two commits ahead and four behind. The only changes specific to main were a different resume PDF and three Finder metadata files. Both PDFs are outdated. |
-| Desktop review at 1363 × 936 | The portfolio section started 1,743 px down the page. Each card had a 34 × 34 px link. The title did not open the project, and keyboard focus left the overlay invisible. |
-| File sizes | The homepage references about 7.9 MB of local assets before compression. The background and transducer thumbnail account for 6.83 MB together. These are file sizes, not measured download times. |
-
 ## Build order
 
-Start with the four existing pages. Finish steps 1–4 before adding new case studies. Step 5 is independent of the first release. Run step 6 on every release candidate.
+Review all four pages and existing assets before editing. Verify the current tip and preserve later work.
 
 | Step | Deliverable | Effort estimate |
 | --- | --- | --- |
@@ -25,19 +16,19 @@ Start with the four existing pages. Finish steps 1–4 before adding new case st
 | 2 | Homepage, navigation and accessible cards | 3–5 hours |
 | 3 | Transducer, furnace and independent project pages | 4–7 hours |
 | 4 | Smaller assets, simpler scripts and link previews | 2–4 hours |
-| 5 | Additional program and production examples | 4–8 hours once public material is available |
-| 6 | Verification and release review | 1–2 hours per pass |
-
-The first release is roughly 11–20 hours of work. Estimates exclude waiting for source material and creating new engineering illustrations from scratch.
+| 5 | Technical illustration and validation | 4–8 hours |
+| 6 | Verification and review | 1–2 hours per pass |
 
 ## 1. Correct the public record
 
 **Files** [Resume PDF](../assets/files/John_Leiga_Resume.pdf), [homepage](../index.html), [transducer](../aerospace-pressure-transducer-redesign.html), [furnace](../industrial-furnace-system-optimization.html).
 
-- [ ] Export the current approved general resume to the existing PDF path. Confirm the latest aerospace manufacturing role, correct employment dates, working contact links, selectable text and one-page fit. Keep editable sources and application-specific files out of this public repository.
+- [ ] Keep the existing résumé and links. Compare its SHA-256 before and after.
+
 - [ ] Remove claims that a program was preserved or won. Use the verified prototype outcome. Keep estimated system cost reduction (30%) separate from estimated mechanical component cost reduction (about 50%). Do not imply production release or realized savings.
 - [ ] Credit the furnace startup sequence as a joint effort. Describe the estimated annual savings across both facilities once, with the estimate visible. Distinguish the 14-furnace process optimization from the two-site startup rollout.
-- [ ] Keep capital project totals separate from any individual feed-system upgrade unless a project-level amount is documented. Apply the same rule to hardware contract value, cost estimates and savings.
+- [ ] Keep estimates with their basis in the relevant case study.
+
 - [ ] Check the actual diagrams, captions, image descriptions, page metadata, results section and resume against the same facts. Remove customer identifiers, restricted geometry and site-specific operating limits from public illustrations where disclosure is unconfirmed.
 
 **Done when** the same result has the same scope, ownership and validation status wherever it appears. The existing resume URL opens the approved PDF. Unconfirmed figures are omitted.
@@ -50,11 +41,11 @@ The first release is roughly 11–20 hours of work. Estimates exclude waiting fo
 
 | Position | Content and behavior |
 | --- | --- |
-| Introduction | One visible H1, John Leiga. Add “Mechanical Engineer · Hardware Technical Program Management” and one sentence about designing, testing and bringing hardware into production. Make **View projects** primary and **Resume PDF** secondary. |
-| Selected results | Use static numbers with units and visible qualifiers. Link each to its supporting example. Start with estimated system cost reduction, furnace count and estimated annual savings. Add program scope only when its supporting example is ready. |
-| Featured work | Lead with transducer design and furnace controls. Add program execution alongside them once it has its own case study. |
-| Experience | A concise reverse-chronological timeline. Give each role one line on responsibility and a relevant example. Fold the useful About and Focus Areas material into this section. |
-| Independent engineering | Present the quantitative system separately with a short explanation of its engineering value. |
+| Introduction | John Leiga, Mechanical Engineer. Describe sensors, furnace controls and Python modeling. Show View projects and Résumé PDF. |
+| Evidence | Link to the two-range test, one-to-fourteen furnace trial and saved predictions. Place links beside cards on phones. |
+| Projects | Transducer and furnace first, then full-width independent engineering. |
+| Experience | Keep titles, employers, dates and one technical contribution per role. |
+
 | Contact | Direct email, LinkedIn, GitHub and resume links. Remove repeated personal philosophy and duplicate portraits. |
 
 - [ ] Replace the full-viewport background with a compact introduction on the dark surface. Use a slim desktop navigation bar and a labeled mobile menu. Preserve the existing project filenames. Keep meaningful destinations for old fragments, especially `#portfolio`, `#resume`, `#about` and `#focus`.
@@ -98,13 +89,13 @@ Use a short opening with the constraint, personal responsibility and verified re
 
 **Targets** Under 1 MB total initial homepage transfer and under 100 KB transferred JavaScript on a cold mobile load. Record network totals including fonts with cache disabled. Check that first-screen text remains visible with scripts or external fonts blocked.
 
-## 5. Add program ownership evidence
+## 5. Technical illustration and validation
 
-Build each page only when there is a specific decision and a defensible outcome. Avoid placeholder cards.
+- Compare desired diaphragm motion and reference-pressure error in a common frame. Show how compression reduces error without disclosing geometry.
+- Trace density through filtering, temperature target, feed control and downstream measurement. Use qualitative evidence unless comparable measurements are approved.
+- Trace a saved prediction file through two simulations. Label illustrative assumptions and check for label overlap.
 
-- [ ] **Aerospace program execution** · Proposed file `aerospace-program-execution.html`. Follow one sanitized customer requirement through deliverables, review, prototype scheduling, qualification and manufacturing readiness. Show a real dependency, who made the decision and what changed. Use a conceptual milestone diagram. Keep this distinct from the transducer design story.
-- [ ] **Flight control production readiness** · Proposed file `flight-control-production-readiness.html`. Explain a material or assembly constraint, the BOM review, supplier coordination and how readiness is checked. Mark ongoing work accurately. Use a generic example with no customer drawings, part numbers or supplier data.
-- [ ] If a standalone story would repeat the resume or require sensitive details, keep a short experience entry instead. Link approved new work from the homepage and relevant existing case studies.
+**Done when** each result link reaches its evidence and a reviewer can explain the design choice, test and limitation on a phone.
 
 ## 6. Verify and prepare release
 
@@ -119,9 +110,6 @@ From the repository root, preview the working branch with `python3 -m http.serve
 | Performance | Record median results from three comparable mobile Lighthouse runs, plus initial transfer, largest contentful paint and layout shift. Investigate regressions before release. |
 | Content review | Check public wording, attribution, estimate labels and diagram legibility. Review the resume independently of the site. |
 
-### Branch and release procedure
+### Review boundary
 
-1. Keep changes on `test_codex`. Refresh the comparison with `main` before integration. Check for new changes beyond the baseline above.
-2. Reconcile `main` into the working branch before publishing. Preserve the improved furnace article, its two diagrams and the ordered-list CSS. Resolve the binary resume path with the approved current PDF. Do not blindly select either branch’s original copy.
-3. Review the final diff and rerun the checks after reconciliation. Prepare a pull request with desktop and mobile screenshots, transfer sizes, link results and any deferred work. Keep release separate from implementation.
-4. After release approval, verify the Pages build, homepage, direct project URLs, resume and browser back navigation on the live site. If a release breaks access or exposes incorrect content, revert the release commit and verify the previous deployment.
+Leave local commits on test_codex. No integration, push, PR or publication.

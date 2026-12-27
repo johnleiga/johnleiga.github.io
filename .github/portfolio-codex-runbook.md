@@ -4,9 +4,9 @@ Use this file for an explicitly requested portfolio implementation run. Read the
 
 ## Objective
 
-A hardware hiring manager should see what John does, a defensible result and a direct route to a relevant case study without hunting through navigation. A design engineer should be able to follow the decisions and test evidence. A program manager should be able to identify ownership, constraints, dependencies and handoff. The site should work on desktop, mobile and keyboard alone.
+Explain the engineering behind sensor design, furnace controls and reproducible computation. Complete steps 1–6 including figures and validation. Keep desktop, mobile and keyboard access.
 
-Complete every feasible item in steps 1 through 6 of the plan, including the second set of examples when there is adequate evidence. The release procedure ends at a tested branch and a review summary. Do not publish.
+The release procedure ends at a tested branch and a review summary. Do not publish.
 
 ## Start or resume safely
 
@@ -34,13 +34,14 @@ Repeat this sequence for each coherent change.
 ### A. Correct facts and resume handling
 
 - Apply the plan’s factual corrections everywhere, including visible metrics, captions, alt text, metadata and project summaries. Establish a single consistent statement of what was tested, what was estimated and what was deployed.
-- Use a current general resume only if explicitly supplied for public use or already verified in a later implementation commit. Check the document visually and extract its text when possible. For the December flagship, expect one page, four roles, 15 experience bullets, Applied Aerospace & Defense as the current employer and Purina ending in July 2026. Verify the contact links and dates. Preserve the original PDF bytes at `assets/files/John_Leiga_Resume.pdf`. Stage only that destination. Never commit the private editable file.
-- If the approved PDF is missing or clearly wrong, leave the old file untouched, temporarily replace prominent stale download links with working project and contact actions, and report the missing replacement and remaining direct URL. Do not create a guessed resume or a broken link. Continue all other work.
+- Preserve résumé bytes and links. Compare checksums and verify contact destinations.
+
 - Do not invent project scope, achieved savings, awards, ownership, test results, qualifications or customer commitments. Leave out unsupported details. Never publish proprietary hardware or operating data.
 
 ### B. Build the homepage and shared navigation
 
-- Follow the plan’s section order. Retain the dark visual identity and restrained blue accents. Give the first screen a professional title, a concise statement of scope, a real outcome with its qualifier, and project and resume actions when available. Remove the full-height decorative opening and redundant copy.
+- Lead with Mechanical Engineer, project and résumé actions. Link directly to validation, rollout and saved predictions. Put all three projects before experience.
+
 - Use meaningful HTML, a single primary heading, static results with units, and obvious full-card links. Keep titles, decisions and outcomes visible at rest. Design for touch and keyboard first. Eliminate hover-only information.
 - Update navigation and offsets across every page together. Preserve old fragment destinations and implement return-to-projects links. Make the mobile menu, skip link, focus behavior and reduced-motion mode work. Keep content accessible when JavaScript fails.
 
@@ -50,7 +51,7 @@ Repeat this sequence for each coherent change.
 - **Transducer.** Explain the error source, simplified sensing architecture, manufacturability and choice of the two most difficult prototype ranges. Keep development tests distinct from environmental qualification. Replace the single-image slider and avoid the narrow text column.
 - **Furnace.** Start from the improved working-branch version. Keep both useful diagrams. Verify equipment order, what the rotary valve does, where finished-product density is measured and how feedback changes the temperature setpoint. Preserve joint credit for startup automation. Keep only defensible site and project figures. If labels are misleading or sensitive, use a simplified conceptual diagram grounded in the verified process.
 - **Independent engineering.** Use one concrete reproducibility example and one limitation. Keep it separate from featured hardware work. Do not invent a public repository, performance figures or experiment data.
-- **Program and production examples.** Use only supplied, publishable details. Add standalone pages when each has a distinct decision, action and evidence. Otherwise deliver compact, factual experience entries. Use present tense for ongoing readiness. Never publish empty pages, placeholder links or made-up timelines.
+- Check the load-path comparison, inner feed loop and label exclusion example against available evidence. Keep illustrative comparisons explicit.
 
 ### D. Optimize, test and iterate
 
@@ -59,7 +60,7 @@ Repeat this sequence for each coherent change.
 - Serve the site locally. Test the home page and each linked case study at 1363 × 936, 1024 × 768, 390 × 844 and 360 × 800. Inspect screenshots for contrast, alignment, awkward wrapping, clipped labels, large empty regions and diagram readability. Check at 200% zoom. Fix defects and repeat.
 - Test real interaction paths with available browser tools. Open each card from image, title and body. Navigate with Tab, Enter and Escape. Confirm visible focus, menu state, return links, back navigation, PDF behavior, touch targets and contact destinations without sending messages. Verify content with scripts disabled, external fonts unavailable and reduced motion enabled. Check console and local request errors.
 - Run available performance checks under comparable conditions. Report cold-transfer measurements separately from source file sizes. If Lighthouse is available, compare three mobile runs by median. If unavailable, use browser network measurements or a local asset inventory and label the substitution. Never fabricate a score.
-- Perform a second pass as a skeptical hiring manager. Check whether a visitor can explain John's work after seeing the first screen, and whether each claim is supported by a case study or experience entry. Simplify anything that makes the reader search for the decision or result. Re-run affected checks after edits.
+- Review as an engineering interviewer. Explain gap error, feed as thermal load and fixed predictions. Clarify weak reasoning and repeat affected tests.
 
 ## Completion and handoff
 
