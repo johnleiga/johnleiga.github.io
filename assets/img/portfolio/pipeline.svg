@@ -3,8 +3,8 @@
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#75c0ff"/></marker>
     <style>
-      text {font: 24px Arial,sans-serif;fill:#f5f8fd;text-anchor:middle}
-      .file {fill:#8bceff;font-size:22px}
+      text {font: 28px Arial,sans-serif;fill:#f5f8fd;text-anchor:middle}
+      .file {fill:#8bceff;font-size:27px}
       rect {fill:#162a41;stroke:#517697}
     </style>
   </defs>

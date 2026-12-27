@@ -7,7 +7,8 @@
   </defs>
   <rect width="360" height="328" fill="#0d1b2c"/>
   <text x="20" y="32" class="heading">Revised · compression</text>
-  <path d="M93 56v32 M93 148v-26" stroke="#ffc47c" stroke-width="3" marker-end="url(#tip)"/>
+  <path d="M93 56v32" stroke="#ffc47c" stroke-width="3" marker-end="url(#tip)"/>
+  <path d="M93 148v-26" stroke="#ffc47c" stroke-width="3" marker-end="url(#tip)"/>
   <text x="130" y="108">Reference load</text>
   <path stroke="#ffc47c" stroke-width="5" d="M24 174H119"/>
   <text x="130" y="179" style="fill:#ffc47c">Smaller unwanted shift</text>

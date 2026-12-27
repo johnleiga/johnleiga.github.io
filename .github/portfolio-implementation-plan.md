@@ -12,7 +12,7 @@ Review all four pages and existing assets before editing. Verify the current tip
 
 | Step | Deliverable | Effort estimate |
 | --- | --- | --- |
-| 1 | Current resume and consistent project claims | 1–2 hours |
+| 1 | Resume integrity and consistent project claims | 1–2 hours |
 | 2 | Homepage, navigation and accessible cards | 3–5 hours |
 | 3 | Transducer, furnace and independent project pages | 4–7 hours |
 | 4 | Smaller assets, simpler scripts and link previews | 2–4 hours |

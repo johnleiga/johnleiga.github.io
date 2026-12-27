@@ -3,8 +3,8 @@
   <desc id="desc">Before, a second gage compensated for error in the primary signal. The prototype limits gap change mechanically and uses a single sensing path with standard electronics.</desc>
   <defs>
     <style>
-      text {font: 22px Arial,sans-serif;fill:#d0e0ef;text-anchor:middle}
-      .label {font-size:21px;letter-spacing:2px;fill:#83c7ff;font-weight:bold}
+      text {font: 26px Arial,sans-serif;fill:#d0e0ef;text-anchor:middle}
+      .label {font-size:26px;letter-spacing:2px;fill:#83c7ff;font-weight:bold}
       rect {fill:#162a41;stroke:#517697}
     </style>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#75c0ff"/></marker>
@@ -16,7 +16,7 @@
   <rect x="18" y="78" width="128" height="84" rx="8"/>
   <text x="82" y="112">Primary</text><text x="82" y="140">gage</text>
   <rect x="161" y="78" width="142" height="84" rx="8"/>
-  <text x="232" y="112">Reference</text><text x="232" y="140">gage</text>
+  <text x="232" y="112">Ref.</text><text x="232" y="140">gage</text>
   <rect x="350" y="78" width="260" height="84" rx="8"/>
   <text x="480" y="112">Redesigned gage</text><text x="480" y="140">Less gap change</text>
   <g fill="none" stroke="#75c0ff" stroke-width="3" marker-end="url(#arrow)">
