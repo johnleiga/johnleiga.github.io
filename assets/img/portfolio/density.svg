@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="530" viewBox="0 0 420 530" role="img" aria-labelledby="title desc">
+  <title id="title">Density and temperature control</title>
+  <desc id="desc">The density error sets a stack temperature target. The inner loop adjusts incoming ore feed. Stack temperature returns to the inner loop and measured product density returns to the outer loop.</desc>
+  <defs>
+    <style>
+      text {font:18px Arial,sans-serif;fill:#d4e2f3;text-anchor:middle}
+      .head {font-weight:bold;fill:white}
+      .signal {fill:#87cbff}
+      rect {fill:#162a41;stroke:#517697}
+      .flow {stroke:#87cbff;stroke-width:2.5;fill:none;marker-end:url(#tip)}
+    </style>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#87cbff" d="M0 0L6 3 0 6Z"/></marker>
+  </defs>
+  <path fill="#0d1b2c" d="M0 0H420V530H0Z"/>
+  <rect x="54" y="20" width="312" height="74" rx="9"/>
+  <text class="head" x="210" y="49">Density controller</text>
+  <text x="210" y="76">Compare rolling mean to target</text>
+  <path class="flow" d="M84 94V152"/>
+  <text class="signal" x="220" y="130">Stack temperature target</text>
+  <rect x="54" y="155" width="272" height="70" rx="9"/>
+  <text class="head" x="190" y="183">Temperature controller</text>
+  <text x="190" y="208">Compare target to reading</text>
+  <path class="flow" d="M84 225V274"/>
+  <text class="signal" x="190" y="256">Feed command</text>
+  <rect x="54" y="278" width="272" height="46" rx="9"/>
+  <text class="head" x="190" y="308">Incoming ore feeder</text>
+  <path class="flow" d="M84 324V358"/>
+  <rect x="54" y="361" width="272" height="46" rx="9"/>
+  <text class="head" x="190" y="390">Expansion furnace</text>
+  <path class="flow" d="M326 384H385V189H329"/>
+  <text class="signal" transform="translate(366 290) rotate(-90)">Stack temperature</text>
+  <path class="flow" d="M84 407V450"/>
+  <text x="207" y="435">Expanded product</text>
+  <rect x="54" y="453" width="312" height="60" rx="9"/>
+  <text class="head" x="210" y="478">Finished-product scale</text>
+  <text x="210" y="501">Load per length ÷ area</text>
+  <path class="flow" d="M54 483H12V57H51"/>
+  <text class="signal" transform="translate(39 269) rotate(-90)">Measured bulk density</text>
+</svg>

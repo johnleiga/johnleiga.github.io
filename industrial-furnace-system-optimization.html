@@ -1,173 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Industrial Furnace System Optimization | John Leiga</title>
-  <meta content="Project details for an industrial furnace system optimization project completed by John Leiga." name="description">
-  <meta content="Manufacturing, Furnace Optimization, Mechanical Engineer, John Leiga" name="keywords">
-
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;0,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <link href="assets/css/main.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perlite furnace controls and startup automation | John Leiga</title>
+  <meta name="description" content="From a single production trial to a 14-furnace line, see how John Leiga used finished-product density to control expansion and co-developed startup automation.">
+  <link rel="canonical" href="https://johnleiga.github.io/industrial-furnace-system-optimization.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Perlite furnace controls and startup automation | John Leiga">
+  <meta property="og:description" content="From a single production trial to a 14-furnace line, see how John Leiga used finished-product density to control expansion and co-developed startup automation.">
+  <meta property="og:url" content="https://johnleiga.github.io/industrial-furnace-system-optimization.html">
+  <meta property="og:image" content="https://johnleiga.github.io/assets/img/share-industrial.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Perlite furnace density control">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#09111d">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
-
-<body class="service-details-page">
-
-  <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
-
-    <div class="profile-img">
-      <img src="assets/img/headshot3.jpg" alt="John Leiga" class="img-fluid rounded-circle">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/img/jl.svg" alt="" width="39" height="32">John Leiga</a>
+      <button type="button" hidden aria-controls="navmenu" aria-expanded="false">Menu <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <a class="menu-fallback" href="#navmenu">Menu</a>
+      <nav id="navmenu" aria-label="Main">
+        <a href="index.html#portfolio">Projects</a>
+        <a href="index.html#about">Experience</a>
+        <a class="contact-link" href="index.html#contact"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg> Contact</a>
+      </nav>
     </div>
-
-    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
-      <h1 class="sitename">John Leiga</h1>
-    </a>
-
-    <div class="social-links text-center">
-      <a href="https://github.com/johnleiga" class="github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
-      <a href="https://www.linkedin.com/in/john-leiga-a56b13180/" class="linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-      <a href="mailto:johnleiga9@gmail.com"><i class="bi bi-envelope"></i></a>
-    </div>
-
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="index.html"><i class="bi bi-arrow-left-short navicon"></i>Return to Main Page</a></li>
-      </ul>
-    </nav>
   </header>
+  <main id="main" class="wrap case" tabindex="-1">
+    <a class="back" href="index.html#portfolio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All projects</a>
+    <article id="service-details">
+      <span class="label">Manufacturing &amp; controls · Nestlé Purina</span>
+      <h1>Furnace controls and startup automation</h1>
+      <p class="lead" id="rollout">I tested density feedback on one operating perlite furnace before applying the results to a 14-furnace line. Using finished-product density to adjust temperature stabilized the process and reduced manual intervention. I updated operating standards and sampling checks with the production team.</p>
+      <h2>What justified a wider rollout</h2>
+      <p>Ore type, ambient conditions and the previous run all affected expansion. Manual samples revealed drift only after material had passed through the furnace. On the trial furnace I reviewed live density trends and checked when automatic control could engage. I used those checks to decide which logic and settings to carry over to additional furnaces.</p>
+      <p>Operators still needed a way to verify the readings. I helped make manual and automatic states, setpoints and actual values visible on the operator display. I documented equipment checks and worked with operators and team leaders on verification samples, scale calibration and training.</p>
 
-  <main class="main">
+      <figure>
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/img/portfolio/process-mobile.svg" width="480" height="560">
+          <img src="assets/img/portfolio/process.webp" width="1200" height="900" alt="Incoming ore expands in a furnace. A baghouse, rotary airlock and screen precede diversion to production or waste.">
+        </picture>
+        <figcaption>
+          <span><b>Fig. 01</b> Material flow through one furnace. The inlet feeder handles raw ore. Density feedback comes from expanded product downstream.</span>
+          <a href="assets/img/portfolio/perlite_process_flow.png">Full process drawing <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </figcaption>
+      </figure>
 
-    <div class="page-title dark-background">
-      <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="mb-2 mb-lg-0">Industrial Furnace System Optimization</h1>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li class="current">Furnace Project</li>
-          </ol>
-        </nav>
-      </div>
-    </div>
+      <h2>Separating a bottleneck from a tuning problem</h2>
+      <p>The baghouse separates expanded perlite from the air stream. The rotary valve passes solids while maintaining the air seal. A screen removes off-size material, then a diverter routes the stream to production or waste.</p>
+      <p>I traced recurring shutdowns to an undersized rotary airlock and helped remove that bottleneck. Changing controller settings alone could not increase the valve’s capacity.</p>
 
-    <section id="service-details" class="service-details section">
-      <div class="container">
+      <h2>Why I changed the feed rate</h2>
+      <p>Gas and airflow corrections interact through the burner. Moving both to correct a temperature error could drive another correction in the opposite direction. I tuned the proportional, integral and derivative (PID) loops in sequence and used ore feed as the primary way to change the thermal load. At a steady firing rate, more incoming ore draws heat from the gas stream. Adjusting that load let me correct stack temperature without continually moving both burner inputs.</p>
 
-        <div class="row gy-4">
+      <h2>Closing the density loop</h2>
+      <p>I calculated bulk density by dividing the finished-product scale load per unit length by the material’s cross-sectional area. I used a rolling average to smooth the signal. The controller compared that average with the density target and adjusted the stack temperature setpoint.</p>
+      <p>Loss of scale communication, an invalid density reading or stack temperature outside the allowed band disabled automatic adjustment. The furnace also had to be in the correct operating state for the required time.</p>
 
-          <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/perlite-furnace.jpg" alt="Industrial furnace system optimization" class="img-fluid services-img">
-          </div>
+      <figure>
+        <img src="assets/img/portfolio/density.svg" width="420" height="530" alt="Finished-product bulk density feeds back to the stack temperature setpoint only when all operating checks pass." loading="lazy">
+        <figcaption>
+          <span><b>Fig. 02</b> Follow the two return paths. Stack temperature drives the feed correction, while downstream bulk density resets the temperature target when operating checks pass.</span>
+          <a href="assets/img/portfolio/density.svg">Full feedback loop <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </figcaption>
+      </figure>
 
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-            <div class="services-list project-summary-card">
-              <h3>Project Summary</h3>
-              <ul>
-                <li><strong>Project Type</strong>: Industrial manufacturing optimization</li>
-                <li><strong>Environment</strong>: 14-furnace live production system</li>
-                <li><strong>Primary Focus</strong>: Process stability, bottleneck removal, startup automation</li>
-                <li><strong>Outcome</strong>: Stabilized production and eliminated startup waste</li>
-                <li><strong>Key Results</strong>: ~$200K annual savings and ~$500K in executed capital upgrades</li>
-              </ul>
-            </div>
+      <details>
+        <summary>How I tuned the process with designed experiments</summary>
+        <p>I screened factors including gas rate, chamber temperature, mixer pressure, ore type and air-to-fuel ratio. I examined their interactions and the resulting bulk density in Minitab and Excel.</p>
+        <p>I repeated trials after improving the controls to reduce variation from the equipment itself. For example, I compared bulk density across the trial settings by ore type. Grouping the results this way let me select operating parameters for each ore and check those choices in production. The available results support a qualitative improvement in stability. A numerical comparison would require matched density records under comparable conditions.</p>
+      </details>
 
-            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
-              <h4>Production engineering in a live operating environment</h4>
-              <p>
-                This project focused on a 14-furnace perlite expansion system that was unstable, labor-intensive, and wasteful at startup.
-              </p>
-              <p>
-                Because the work was done in a live factory environment, the solution had to improve performance without sacrificing operability or reliability.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="row gy-4 mt-4">
-          <div class="col-lg-12" data-aos="fade-up" data-aos-delay="350">
-            <h3>Mechanical and controls improvements that held up in production</h3>
-
-            <p>
-              I approached the system as an integrated process rather than a collection of isolated issues. I installed sample points, collected operating data, and used that data to identify the primary drivers of instability and waste.
-            </p>
-
-            <p>
-              I stabilized performance across the furnace system by tuning interacting control loops in the correct sequence and improving overall process behavior. I also identified an undersized rotary airlock as a shutdown-causing bottleneck and helped eliminate that constraint.
-            </p>
-
-            <p>
-              To improve product consistency, I implemented density-based feedback control that reduced operator intervention and improved control of the finished product.
-            </p>
-
-            <p>
-              I also developed and deployed a zero-waste automated startup sequence. That work required test runs, parameter development, and controls changes that eliminated startup material loss, saved approximately $200K annually, and scaled across facilities in Bloomfield, MO and King William, VA.
-            </p>
-
-            <p>
-              The broader effort also supported approximately $500K in feed system upgrades, including equipment planning, vendor coordination, installation, and commissioning.
-            </p>
-
-            <h3>Why it mattered</h3>
-            <ul>
-              <li><i class="bi bi-check-circle"></i> <span>Stabilized a live 14-furnace production system</span></li>
-              <li><i class="bi bi-check-circle"></i> <span>Removed a shutdown-causing bottleneck</span></li>
-              <li><i class="bi bi-check-circle"></i> <span>Reduced startup waste and saved approximately $200K annually</span></li>
-              <li><i class="bi bi-check-circle"></i> <span>Scaled a proven startup improvement across multiple facilities</span></li>
-            </ul>
-
-            <h3>Engineering themes</h3>
-            <p>
-              This project reflects root-cause analysis, controls integration, process optimization, and implementation in live production systems where solutions must work reliably in operation.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
+      <h2 id="startup">Recovering usable material at startup</h2>
+      <p>Startup posed a separate problem. Usable perlite was still going to waste while operators waited for the furnace to settle. I co-developed an automated startup sequence based on density tests. We used the previous operating conditions to initialize feed and gas settings.</p>
+      <ol>
+        <li>After purge and ignition, start the baghouse rotary valve and screener.</li>
+        <li>Route unstable material to waste, then switch the diverter to the process as usable material becomes available.</li>
+        <li>Ramp gas and feed together using ratio control, then engage load control.</li>
+      </ol>
+      <p>The joint startup program eliminated startup waste at plants in Missouri and Virginia. The <strong>estimated annual savings were $200K across both plants</strong>.</p>
+    </article>
+    <nav class="end" aria-label="Continue exploring">
+      <a href="quantitative-research-modeling-system.html"><span class="label">Next project</span>Reproducible ML experiments <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <div class="actions"><a class="back" href="index.html#portfolio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All projects</a><a class="button" href="assets/files/John_Leiga_Resume.pdf"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6 M9 12h6m-6 4h6"/></svg> Résumé PDF</a></div>
+    </nav>
   </main>
-
-  <footer id="footer" class="footer position-relative light-background">
-    <div class="container">
-      <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">John Leiga</strong> <span>All Rights Reserved</span></p>
-      </div>
-      <div class="credits">
-        Designed by <a href="https://bootstrapmade.com/" target="_blank" rel="noopener noreferrer">BootstrapMade</a> | Customized by John Leiga
-      </div>
-    </div>
+  <footer id="footer" class="wrap">
+    <span>© John Leiga</span>
+    <span>Original template designed by <a href="https://bootstrapmade.com/">BootstrapMade</a></span>
   </footer>
-
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-  <div id="preloader"></div>
-
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/js/main.js"></script>
-
 </body>
-
 </html>

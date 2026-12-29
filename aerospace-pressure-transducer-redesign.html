@@ -1,187 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Aerospace Pressure Transducer Redesign | John Leiga</title>
-  <meta content="Project details for an aerospace pressure transducer redesign completed by John Leiga." name="description">
-  <meta content="Pressure Transducer, Aerospace, Mechanical Engineer, John Leiga" name="keywords">
-
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;0,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <link href="assets/css/main.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aerospace pressure transducer redesign | John Leiga</title>
+  <meta name="description" content="How John Leiga removed a compensation sensor and tested two pressure ranges against the original specifications, with an estimated 30% reduction in system cost.">
+  <link rel="canonical" href="https://johnleiga.github.io/aerospace-pressure-transducer-redesign.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aerospace pressure transducer redesign | John Leiga">
+  <meta property="og:description" content="How John Leiga removed a compensation sensor and tested two pressure ranges against the original specifications, with an estimated 30% reduction in system cost.">
+  <meta property="og:url" content="https://johnleiga.github.io/aerospace-pressure-transducer-redesign.html">
+  <meta property="og:image" content="https://johnleiga.github.io/assets/img/share-aerospace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pressure transducer redesign">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#09111d">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
-
-<body class="portfolio-details-page">
-
-  <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
-
-    <div class="profile-img">
-      <img src="assets/img/headshot3.jpg" alt="John Leiga" class="img-fluid rounded-circle">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/img/jl.svg" alt="" width="39" height="32">John Leiga</a>
+      <button type="button" hidden aria-controls="navmenu" aria-expanded="false">Menu <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <a class="menu-fallback" href="#navmenu">Menu</a>
+      <nav id="navmenu" aria-label="Main">
+        <a href="index.html#portfolio">Projects</a>
+        <a href="index.html#about">Experience</a>
+        <a class="contact-link" href="index.html#contact"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg> Contact</a>
+      </nav>
     </div>
-
-    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
-      <h1 class="sitename">John Leiga</h1>
-    </a>
-
-    <div class="social-links text-center">
-      <a href="https://github.com/johnleiga" class="github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
-      <a href="https://www.linkedin.com/in/john-leiga-a56b13180/" class="linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-      <a href="mailto:johnleiga9@gmail.com"><i class="bi bi-envelope"></i></a>
-    </div>
-
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="index.html"><i class="bi bi-arrow-left-short navicon"></i>Return to Main Page</a></li>
-      </ul>
-    </nav>
   </header>
+  <main id="main" class="wrap case" tabindex="-1">
+    <a class="back" href="index.html#portfolio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All projects</a>
+    <article id="portfolio-details">
+      <span class="label">Aerospace hardware · Project Engineer</span>
+      <h1>Pressure transducer redesign</h1>
+      <p class="lead">At a fixed pressure difference, changing the reference pressure still moved the sensing gap. The magnetic sensor read that motion as a change in differential pressure. I redesigned the load path so a single gage could meet the original specifications in both prototype ranges.</p>
 
-  <main class="main">
-
-    <div class="page-title dark-background">
-      <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="mb-2 mb-lg-0">Aerospace Pressure Transducer Redesign</h1>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li class="current">Transducer Project</li>
-          </ol>
-        </nav>
-      </div>
-    </div>
-
-    <section id="portfolio-details" class="portfolio-details section">
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-8">
-            <div class="portfolio-details-slider swiper init-swiper">
-              <script type="application/json" class="swiper-config">
-                {
-                  "loop": true,
-                  "speed": 600,
-                  "autoplay": {
-                    "delay": 5000
-                  },
-                  "slidesPerView": "auto",
-                  "pagination": {
-                    "el": ".swiper-pagination",
-                    "type": "bullets",
-                    "clickable": true
-                  }
-                }
-              </script>
-
-              <div class="swiper-wrapper align-items-center">
-                <div class="swiper-slide">
-                  <img src="assets/img/portfolio/transducer-2.jpg.png" alt="Aerospace pressure transducer project image 3">
-                </div>
-              </div>
-              <div class="swiper-pagination"></div>
-            </div>
-          </div>
-
-          <div class="col-lg-4">
-            <div class="portfolio-info project-summary-card" data-aos="fade-up" data-aos-delay="200">
-              <h3>Project Summary</h3>
-              <ul>
-                <li><strong>Project Type</strong>: Aerospace hardware redesign</li>
-                <li><strong>Role</strong>: Project Engineer</li>
-                <li><strong>Primary Focus</strong>: Architecture redesign, cost reduction, validation</li>
-                <li><strong>Outcome</strong>: Preserved a $40M+ program</li>
-                <li><strong>Key Results</strong>: ~30% system cost reduction, ~50% gage component cost reduction</li>
-              </ul>
-            </div>
-
-            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
-              <h2>Redesigning the architecture instead of trimming the edges</h2>
-              <p>
-                This project focused on a high-reliability aerospace pressure transducer used in launch vehicle propulsion, satellite propellant tanks, and cryogenic service.
-              </p>
-              <p>
-                A major customer required a steep cost reduction that put a $40M+ program at risk. The existing design did not have enough margin to absorb that reduction through incremental changes, so I approached the problem at the architecture level.
-              </p>
-            </div>
-          </div>
-
+      <figure>
+        <div class="gap-pair">
+          <img src="assets/img/portfolio/gap-original.svg" width="360" height="328" alt="Expansion under reference pressure shifts the sensing face away from the diaphragm.">
+          <img src="assets/img/portfolio/gap-revised.svg" width="360" height="328" alt="A compressive load path reduces the unwanted shift while allowing diaphragm travel.">
         </div>
+        <figcaption>
+          <span><b>Fig. 01</b> Compare the amber position with the dashed baseline at constant differential pressure. Blue shows the separate motion we want when differential pressure changes. Directions are illustrative. No dimensions or measured displacements are shown.</span>
+          <a href="assets/img/portfolio/gap-original.svg">Original</a>
+          <a href="assets/img/portfolio/gap-revised.svg">Revised</a>
+        </figcaption>
+      </figure>
 
-        <div class="row gy-4 mt-4">
-          <div class="col-lg-12">
-            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="350">
-              <h3>What I did</h3>
-              <p>
-                I identified the source of reference pressure error and redesigned the diaphragm and gage geometry so the structure operated primarily in compression instead of expansion. That change reduced the error enough to eliminate the secondary reference pressure gage.
-              </p>
-              <p>
-                Removing that subsystem also enabled the use of lower-cost standard electronics while maintaining performance requirements.
-              </p>
-              <p>
-                I completed full assembly design in SolidWorks, performed structural analysis, created GD&amp;T drawing packages, and worked through tolerance considerations around diaphragm motion and sensor gap. I then built and validated prototype hardware across critical pressure ranges to verify that the redesign met requirements and eliminated the original error source.
-              </p>
+      <h2>Rejecting reference pressure mechanically</h2>
+      <p>In the original assembly, reference pressure expanded the supporting structure. A second gage supplied a correction signal. I changed the diaphragm and gage geometry to carry the load primarily in compression. That limited the gap error enough to use standard electronics without the second signal.</p>
 
-              <h3>Why it mattered</h3>
-              <ul class="content-list">
-                <li><i class="bi bi-check-circle"></i> <span>Preserved a major aerospace program that was at risk due to cost pressure</span></li>
-                <li><i class="bi bi-check-circle"></i> <span>Achieved approximately 30% system cost reduction</span></li>
-                <li><i class="bi bi-check-circle"></i> <span>Reduced mechanical gage component cost by approximately 50%</span></li>
-                <li><i class="bi bi-check-circle"></i> <span>Validated the redesign through prototype build and testing</span></li>
-              </ul>
+      <figure>
+        <img src="assets/img/portfolio/sensing.svg" width="640" height="338" alt="The original circuit combined primary and reference gage signals. The prototype uses one redesigned gage.">
+        <figcaption>
+          <span><b>Fig. 02</b> Changing the load path removed the need for a separate correction signal. Conceptual comparison.</span>
+          <a href="assets/img/portfolio/transducer-2.jpg.png">Full-size comparison <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </figcaption>
+      </figure>
 
-              <h3>Engineering themes</h3>
-              <p>
-                This project reflects first-principles reasoning, architecture-level design, and prototype validation used to improve both performance and cost.
-              </p>
-            </div>
-          </div>
-        </div>
+      <h2>From tolerances to a prototype</h2>
+      <p>I checked stresses in SolidWorks to evaluate the revised load path. I specified geometric tolerances on the parts that set the initial gap because assembly variation could consume the clearance needed for diaphragm travel. A single gage meant one less sensor to install and no separate reference signal to account for during calibration.</p>
+      <p>I combined diaphragm deflection and magnetic sensor response in Excel to evaluate how the gap affected output linearity. I verified the model’s manufacturing calculations in tests with the production supervisor.</p>
 
-      </div>
-    </section>
+      <h2 id="validation">Which ranges to test first</h2>
+      <p>I chose the two most difficult diaphragm ranges first. The redesign depended on keeping the gap stable while allowing the required deflection. Testing the most demanding combinations of motion and gap tolerance gave us a direct check on that tradeoff before extending the design to other ranges.</p>
+      <table>
+        <caption>Prototype validation</caption>
+        <tbody>
+          <tr><th scope="row">Test selection</th><td>Two challenging pressure ranges</td></tr>
+          <tr><th scope="row">Criterion</th><td>Meet the original specifications for each range without the second gage</td></tr>
+          <tr><th scope="row">Result</th><td>Both ranges passed</td></tr>
+        </tbody>
+      </table>
 
+      <h2>What the tests established</h2>
+      <p>Both prototypes met their original specifications with one gage, a development result limited to the two ranges tested. The cost comparison estimated a 30% reduction for the complete system and about 50% for mechanical components alone. Those estimates describe the proposed design before any production savings could be measured.</p>
+      <p>On other aerospace work, I translated customer requirements into qualification procedures for thermal, vibration, shock and overpressure testing. I ran thermal and random vibration tests on transducers. Environmental qualification and production release would require separate evidence.</p>
+    </article>
+    <nav class="end" aria-label="Continue exploring">
+      <a href="industrial-furnace-system-optimization.html"><span class="label">Next project</span>Furnace density control <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <div class="actions"><a class="back" href="index.html#portfolio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All projects</a><a class="button" href="assets/files/John_Leiga_Resume.pdf"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6 M9 12h6m-6 4h6"/></svg> Résumé PDF</a></div>
+    </nav>
   </main>
-
-  <footer id="footer" class="footer position-relative light-background">
-    <div class="container">
-      <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">John Leiga</strong> <span>All Rights Reserved</span></p>
-      </div>
-      <div class="credits">
-        Designed by <a href="https://bootstrapmade.com/" target="_blank" rel="noopener noreferrer">BootstrapMade</a> | Customized by John Leiga
-      </div>
-    </div>
+  <footer id="footer" class="wrap">
+    <span>© John Leiga</span>
+    <span>Original template designed by <a href="https://bootstrapmade.com/">BootstrapMade</a></span>
   </footer>
-
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-  <div id="preloader"></div>
-
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/js/main.js"></script>
-
 </body>
-
 </html>
